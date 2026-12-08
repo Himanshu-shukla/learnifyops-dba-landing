@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SITE_CONFIG } from '@/config/siteConfig';
+import { DOCTORAL_PROGRAMMES } from '@/config/siteConfig';
 
 export const COUNTRY_CODES = [
   { code: '+44', label: 'UK (+44)' },
@@ -39,9 +39,17 @@ export const enquirySchema = z.object({
     .refine((val) => /^\d{6,15}$/.test(val), {
       message: 'Enter a valid phone or WhatsApp number (6–15 digits, without country code).',
     }),
-  programme_interest: z.enum(SITE_CONFIG.programmeOptions, {
-    errorMap: () => ({ message: 'Please select a programme enquiry option.' }),
-  }),
+  programme_interest: z.enum(
+    [
+      DOCTORAL_PROGRAMMES.dba,
+      DOCTORAL_PROGRAMMES.phd,
+      DOCTORAL_PROGRAMMES.honorary,
+      'Honorary Doctorate (Honorary DBA)',
+      'Masters',
+      'Bachelors',
+    ],
+    { errorMap: () => ({ message: 'Please select the option you’d like to enquire about.' }) }
+  ),
   institution_interest: z.string().trim().max(120).optional().nullable(),
   privacy_acknowledged: z.literal(true, {
     errorMap: () => ({

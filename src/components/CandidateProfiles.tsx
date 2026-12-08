@@ -18,14 +18,13 @@ export function CandidateProfiles({ onScrollToForm }: CandidateProfilesProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-            WHO SHOULD APPLY
+            DBA CANDIDATE PROFILES
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-brand-obsidian sm:text-4xl">
-            Designed for Professionals Ready for Their Next Chapter.
+            Who Is the DBA For?
           </h2>
           <p className="mt-3 text-base leading-relaxed text-brand-muted">
-            Select a leadership profile below to see how applied doctoral research aligns with your career context.
-            Note that admissions eligibility depends on each institution’s academic and experience requirements.
+            Select a profile to explore applied business research topics that fit your experience.
           </p>
         </div>
 

@@ -19,9 +19,8 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <p className="text-xs leading-relaxed text-white/70">
             <strong className="font-semibold text-white/90">Important Disclosure:</strong>{' '}
-            {SITE_CONFIG.brand.awardingDisclosure} Accreditation status, institutional recognition, programme
-            structure, and admission criteria vary by partner institution and must be verified for
-            your specific jurisdiction and professional objectives prior to enrolment.
+            {SITE_CONFIG.brand.awardingDisclosure} Ask your adviser about the institution’s requirements, awarding
+            arrangements and recognition for your intended use.
           </p>
         </div>
       </div>
@@ -33,7 +32,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <a
               href="#top"
-              aria-label="LearnifyOps Executive DBA Home"
+              aria-label="LearnifyOps Doctoral Enquiries Home"
               className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -168,7 +167,7 @@ export function Footer() {
           <p>
             &copy; {currentYear} {SITE_CONFIG.brand.legalName}. All rights reserved.
           </p>
-          <p>Doctor of Business Administration (DBA) Admissions Portal</p>
+          <p>Doctoral Study &amp; Honorary Recognition Enquiries</p>
         </div>
       </div>
     </footer>

@@ -8,7 +8,7 @@ export function DoctoralJourney() {
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-amber">
-              DOCTORAL RESEARCH & CURRICULUM JOURNEY
+              DBA RESEARCH & CURRICULUM
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               From Business Challenges to Doctoral Research.

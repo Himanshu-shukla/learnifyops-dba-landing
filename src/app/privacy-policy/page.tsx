@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
           </Link>
           <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal hover:underline">
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to DBA Landing Page</span>
+            <span>Back to Doctoral Options</span>
           </Link>
         </div>
       </header>
@@ -35,9 +35,9 @@ export default function PrivacyPolicyPage() {
 
           <div className="mt-6 space-y-4 text-sm leading-relaxed text-brand-muted">
             <p>
-              When you submit a DBA profile review enquiry on <strong>apply.learnifyops.com</strong>, we collect
-              your name, email address, telephone/WhatsApp number, programme enquiry selection, and consent status
-              solely to provide admissions guidance and respond to your enquiry.
+              When you submit a doctoral study or honorary recognition enquiry on <strong>apply.learnifyops.com</strong>,
+              we collect your name, email address, telephone or WhatsApp number, enquiry selection and consent status
+              to respond and provide guidance on your selected option.
             </p>
             <p>
               Optional analytics and advertising measurement cookies remain disabled until you grant consent via

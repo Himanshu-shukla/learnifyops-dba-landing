@@ -28,7 +28,7 @@ export function LearnifyOpsLogo({
           Learnify<span className="text-brand-amber">Ops</span>
         </span>
         <span className={`text-[10px] font-semibold uppercase tracking-[0.14em] mt-0.5 ${subColor}`}>
-          Executive DBA
+          Doctoral Enquiries
         </span>
       </span>
     </span>

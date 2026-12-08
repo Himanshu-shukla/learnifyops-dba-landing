@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Lock } from 'lucide-react';
-import { SITE_CONFIG } from '@/config/siteConfig';
+import { SITE_CONFIG, type DoctoralProgramme } from '@/config/siteConfig';
 import { COUNTRY_CODES, enquirySchema } from '@/lib/validation';
 import {
   getCapturedAttribution,
@@ -14,9 +14,9 @@ import {
 import { useConsent } from '@/components/ConsentManager';
 
 interface EnquiryFormProps {
-  selectedProgramme: (typeof SITE_CONFIG.programmeOptions)[number];
+  selectedProgramme: DoctoralProgramme | '';
   selectedInstitution: string | null;
-  onProgrammeChange: (val: (typeof SITE_CONFIG.programmeOptions)[number]) => void;
+  onProgrammeChange: (programme: DoctoralProgramme) => void;
   onClearInstitution: () => void;
   qaSimulateError: boolean;
 }
@@ -61,7 +61,7 @@ export function EnquiryForm({
       setFormStarted(true);
       pushDataLayerEvent(
         'form_start',
-        { form_name: 'dba_profile_review', programme_interest: selectedProgramme },
+        { form_name: 'dba_profile_review', programme_interest: selectedProgramme || 'unspecified' },
         { requireAnalyticsConsent: true }
       );
     }
@@ -359,24 +359,31 @@ export function EnquiryForm({
             htmlFor={`${formId}-programme`}
             className="block text-xs font-semibold uppercase tracking-wide text-brand-ink"
           >
-            Programme Interest <span className="text-red-600">*</span>
+            Enquiry Interest <span className="text-red-600">*</span>
           </label>
           <select
             id={`${formId}-programme`}
             name="programme_interest"
             value={selectedProgramme}
+            required
+            aria-invalid={Boolean(fieldErrors.programme_interest && !selectedProgramme)}
+            aria-describedby={fieldErrors.programme_interest && !selectedProgramme ? `${formId}-programme-err` : undefined}
             onFocus={handleFirstInteraction}
-            onChange={(e) =>
-              onProgrammeChange(e.target.value as (typeof SITE_CONFIG.programmeOptions)[number])
-            }
+            onChange={(e) => onProgrammeChange(e.target.value as DoctoralProgramme)}
             className="mt-1.5 w-full rounded-xl border border-brand-border bg-white px-3.5 py-3 text-sm text-brand-obsidian transition hover:border-brand-teal/50 focus:outline-none focus:ring-2 focus:ring-brand-teal"
           >
-            {SITE_CONFIG.programmeOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
+            <option value="" disabled>Select an option</option>
+            {SITE_CONFIG.doctoralPathways.map((pathway) => (
+              <option key={pathway.id} value={pathway.name}>
+                {pathway.name}
               </option>
             ))}
           </select>
+          {fieldErrors.programme_interest && !selectedProgramme && (
+            <p id={`${formId}-programme-err`} className="mt-1 text-xs text-red-600">
+              {fieldErrors.programme_interest}
+            </p>
+          )}
         </div>
 
         {/* Privacy Acknowledgement (Required) */}
@@ -394,8 +401,7 @@ export function EnquiryForm({
               className="mt-0.5 h-4 w-4 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
             />
             <span>
-              I acknowledge that LearnifyOps will process my enquiry details to provide DBA admissions guidance in
-              accordance with the{' '}
+              I acknowledge that LearnifyOps will process my details to respond to my enquiry in accordance with the{' '}
               <Link
                 href={SITE_CONFIG.legal.privacyPolicyUrl}
                 className="font-semibold text-brand-teal underline underline-offset-2 hover:text-brand-teal-deep"
@@ -418,7 +424,7 @@ export function EnquiryForm({
               className="mt-0.5 h-4 w-4 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
             />
             <span>
-              Optional: Keep me informed about future executive education briefings and DBA cohort updates.
+              Keep me informed about doctoral programmes, honorary recognition and education briefings (optional).
             </span>
           </label>
         </div>

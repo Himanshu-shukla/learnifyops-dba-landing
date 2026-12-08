@@ -21,16 +21,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.brand.subdomainUrl),
-  title: 'Doctor of Business Administration (DBA) | LearnifyOps',
-  description:
-    'Explore flexible international DBA pathways for working professionals. Compare partner institutions and eligibility with a complimentary LearnifyOps profile review.',
+  title: SITE_CONFIG.seo.title,
+  description: SITE_CONFIG.seo.description,
   alternates: {
     canonical: SITE_CONFIG.brand.subdomainUrl,
   },
   openGraph: {
-    title: 'Doctor of Business Administration (DBA) | LearnifyOps',
-    description:
-      'Compare flexible international DBA pathways and receive a complimentary 1:1 profile review from LearnifyOps.',
+    title: SITE_CONFIG.seo.title,
+    description: SITE_CONFIG.seo.description,
     url: SITE_CONFIG.brand.subdomainUrl,
     siteName: 'LearnifyOps',
     type: 'website',

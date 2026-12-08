@@ -31,7 +31,7 @@ export function FaqAccordion() {
             Clear Answers Before You Apply
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
-            Everything prospective DBA candidates typically ask about eligibility, recognition, and study format.
+            Common questions about DBA and PhD study, eligibility and Honorary Doctorate recognition.
           </p>
         </div>
 

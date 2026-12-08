@@ -25,14 +25,13 @@ export function PartnerInstitutions({ onEnquireInstitution }: PartnerInstitution
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-              INTERNATIONAL PARTNER NETWORK
+              DBA PARTNER INSTITUTIONS
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-brand-obsidian sm:text-4xl">
               Explore International DBA Pathways
             </h2>
             <p className="mt-3 text-base leading-relaxed text-brand-muted">
-              Compare institutional options, research interests, delivery formats, and admissions requirements
-              before selecting the right doctoral pathway.
+              Compare the featured DBA institutions by research focus, study format and admissions requirements.
             </p>
           </div>
 

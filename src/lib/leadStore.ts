@@ -116,7 +116,7 @@ async function dispatchDownstreamHooks(record: StoredLeadRecord): Promise<void> 
         },
         body: JSON.stringify({
           to: process.env.ADMISSIONS_NOTIFY_EMAIL || SITE_CONFIG.contact.email,
-          subject: `New DBA Enquiry — ${record.programme_interest}`,
+          subject: `New LearnifyOps Enquiry — ${record.programme_interest}`,
           lead_id: record.lead_id,
           programme_interest: record.programme_interest,
           institution_interest: record.institution_interest,

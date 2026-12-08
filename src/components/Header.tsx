@@ -15,7 +15,7 @@ export function Header({ onScrollToForm }: HeaderProps) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[74px] sm:px-6 lg:px-8">
         <a
           href="#top"
-          aria-label="LearnifyOps Executive DBA Home"
+          aria-label="LearnifyOps Doctoral Enquiries Home"
           className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

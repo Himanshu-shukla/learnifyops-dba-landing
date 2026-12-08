@@ -2,15 +2,15 @@
 
 import React from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/siteConfig';
+import { buildWhatsAppUrl, SITE_CONFIG, type DoctoralProgramme } from '@/config/siteConfig';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { WhatsAppIcon } from '@/components/Icons';
 import { pushDataLayerEvent } from '@/lib/tracking';
 
 interface HeroSectionProps {
-  selectedProgramme: (typeof SITE_CONFIG.programmeOptions)[number];
+  selectedProgramme: DoctoralProgramme | '';
   selectedInstitution: string | null;
-  onProgrammeChange: (val: (typeof SITE_CONFIG.programmeOptions)[number]) => void;
+  onProgrammeChange: (programme: DoctoralProgramme) => void;
   onClearInstitution: () => void;
   onScrollToForm: (source: string) => void;
   qaSimulateError: boolean;
@@ -44,11 +44,7 @@ export function HeroSection({
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Positioning + Advantages */}
           <div className="lg:col-span-7 lg:pt-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-amber backdrop-blur-sm">
-              <span>{SITE_CONFIG.hero.eyebrow}</span>
-            </div>
-
-            <h1 className="mt-5 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[50px]">
+            <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[50px]">
               {SITE_CONFIG.hero.headline}
             </h1>
 

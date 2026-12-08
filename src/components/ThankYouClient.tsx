@@ -30,19 +30,19 @@ const NEXT_STEPS = [
     step: '01',
     title: 'We review your enquiry',
     detail:
-      'Our admissions team considers your professional experience, academic background and programme preferences.',
+      'Our team reviews the option you selected and prepares for your profile review.',
   },
   {
     step: '02',
     title: 'A personal consultation',
     detail:
-      'An adviser will contact you to discuss your ambitions, eligibility and the available DBA pathways.',
+      'An adviser will contact you to discuss your background, goals and the relevant institutional criteria.',
   },
   {
     step: '03',
     title: 'Explore your options',
     detail:
-      'Compare suitable universities, programme structures and entry requirements before making a decision.',
+      'Review the next steps for an academic application or honorary consideration, as applicable.',
   },
 ] as const;
 
@@ -182,18 +182,18 @@ export function ThankYouClient() {
                 <span className="text-[13px] font-semibold">
                   {hasConfirmedEnquiry
                     ? 'Your enquiry has been received'
-                    : 'Executive DBA admissions'}
+                    : 'Doctoral study and honorary recognition'}
                 </span>
 
               </div>
 
               <h1 className="mt-6 max-w-[610px] font-display text-[38px] font-medium leading-[1.13] tracking-[-0.035em] text-brand-obsidian sm:text-[46px] lg:text-[52px]">
 
-                {hasConfirmedEnquiry ? (
+                {receipt ? (
                   <>
-                    Thank you for your interest in the{' '}
+                    Thank you for enquiring about{' '}
                     <span className="text-brand-teal-deep">
-                      Executive DBA.
+                      {receipt.programmeInterest}.
                     </span>
                   </>
                 ) : (
@@ -210,8 +210,8 @@ export function ThankYouClient() {
               <p className="mt-6 max-w-[490px] text-[15px] leading-[1.85] text-brand-muted sm:text-[16px]">
 
                 {hasConfirmedEnquiry
-                  ? 'Your enquiry is now with our admissions team. An adviser will be in touch to discuss your experience, ambitions and suitable doctoral programmes.'
-                  : 'Our admissions team can help you understand the available doctoral programmes, entry requirements and university pathways.'}
+                  ? 'An adviser will be in touch to discuss your background and the criteria and next steps for the option you selected.'
+                  : 'Our advisers can help you explore DBA and PhD programmes or understand the criteria for honorary recognition.'}
 
               </p>
 
@@ -244,14 +244,14 @@ export function ThankYouClient() {
 
                 <p className="mt-2 text-[14px] leading-[1.7] text-brand-muted">
 
-                  Start a conversation on WhatsApp about
-                  eligibility or your available university
-                  options.
+                  Start a conversation on WhatsApp about your enquiry and next steps.
 
                 </p>
 
                 <a
-                  href={buildWhatsAppUrl()}
+                  href={buildWhatsAppUrl(receipt
+                    ? `Hello LearnifyOps, I submitted an enquiry about ${receipt.programmeInterest} and would like to discuss next steps.`
+                    : undefined)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
@@ -319,7 +319,7 @@ export function ThankYouClient() {
 
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-teal">
 
-                The admissions process
+                Your profile review
 
               </p>
 
@@ -407,7 +407,7 @@ export function ThankYouClient() {
                     <div>
 
                       <dt className="text-[12px] text-brand-muted">
-                        Programme interest
+                        Enquiry interest
                       </dt>
 
                       <dd className="mt-1 text-[14px] font-semibold text-brand-obsidian">

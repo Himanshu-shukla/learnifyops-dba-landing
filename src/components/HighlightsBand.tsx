@@ -24,14 +24,11 @@ export function HighlightsBand() {
   return (
     <>
       {/* Section 3: LearnifyOps Warm-Sand Metric Strip with Dark Obsidian Tiles */}
-      <section aria-label="Programme highlights" className="border-b border-brand-border bg-brand-sand py-12 sm:py-16">
+      <section aria-labelledby="dba-highlights" className="border-b border-brand-border bg-brand-sand py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-              AT A GLANCE
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-brand-obsidian sm:text-3xl">
-              Clarity for a defining professional decision.
+            <h2 id="dba-highlights" className="font-display text-2xl font-bold tracking-tight text-brand-obsidian sm:text-3xl">
+              DBA at a Glance
             </h2>
           </div>
 
@@ -105,7 +102,7 @@ export function HighlightsBand() {
                       APPLIED RESEARCH FOCUS
                     </p>
                     <p className="mt-2 font-display text-xl font-bold leading-snug">
-                      Turn live organisational questions into peer-reviewed executive insight.
+                      Investigate a real organisational challenge through applied research.
                     </p>
                   </div>
                 </div>

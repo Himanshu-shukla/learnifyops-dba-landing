@@ -11,14 +11,14 @@ export function AdmissionsAndLearnifyOps() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-                ADMISSIONS PROCESS
+                ENQUIRY PROCESS
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-brand-obsidian sm:text-4xl">
-                Your Doctoral Journey Starts with a Conversation.
+                What Happens After You Enquire?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
-                A clear, consultative five-step process designed to give you full institutional clarity before
-                submitting a formal application.
+                An adviser will help you understand the requirements for doctoral study or honorary recognition
+                before you decide how to proceed.
               </p>
 
               <div className="mt-7 overflow-hidden rounded-3xl border border-brand-border bg-white shadow-editorial-card">
@@ -32,8 +32,7 @@ export function AdmissionsAndLearnifyOps() {
               </div>
 
               <p className="mt-4 text-xs leading-relaxed text-brand-muted">
-                Final admission decisions remain solely subject to the formal academic requirements of the selected
-                partner institution.
+                The relevant institution makes final decisions on admission and honorary conferral.
               </p>
             </div>
 
@@ -70,13 +69,12 @@ export function AdmissionsAndLearnifyOps() {
                 WHY LEARNIFYOPS
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-brand-obsidian sm:text-4xl">
-                Independent Guidance Built Around Executive Decisions.
+                How LearnifyOps Can Help
               </h2>
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm leading-relaxed text-brand-muted">
-                Choosing a doctoral pathway is a significant professional and academic commitment. LearnifyOps helps
-                you compare institutions objectively before you commit.
+                Discuss which options suit your goals and what each institution expects.
               </p>
             </div>
           </div>

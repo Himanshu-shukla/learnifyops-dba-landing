@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SITE_CONFIG } from '@/config/siteConfig';
+import { DOCTORAL_PROGRAMMES, type DoctoralProgramme } from '@/config/siteConfig';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
 import { HighlightsBand } from '@/components/HighlightsBand';
 import { PartnerInstitutions } from '@/components/PartnerInstitutions';
-import { ComparisonAndOverview } from '@/components/ComparisonAndOverview';
+import { DoctoralPathways } from '@/components/DoctoralPathways';
 import { DoctoralJourney } from '@/components/DoctoralJourney';
 import { CandidateProfiles } from '@/components/CandidateProfiles';
 import { AdmissionsAndLearnifyOps } from '@/components/AdmissionsAndLearnifyOps';
@@ -17,9 +17,7 @@ import { FloatingContacts } from '@/components/FloatingContacts';
 import { pushDataLayerEvent } from '@/lib/tracking';
 
 export function DbaLandingClient() {
-  const [selectedProgramme, setSelectedProgramme] = useState<
-    (typeof SITE_CONFIG.programmeOptions)[number]
-  >(SITE_CONFIG.programmeOptions[0]);
+  const [selectedProgramme, setSelectedProgramme] = useState<DoctoralProgramme | ''>('');
   const [selectedInstitution, setSelectedInstitution] = useState<string | null>(null);
 
   const scrollToForm = (source: string) => {
@@ -36,8 +34,18 @@ export function DbaLandingClient() {
 
   const handleEnquireInstitution = (institutionName: string) => {
     setSelectedInstitution(institutionName);
-    setSelectedProgramme('Doctor of Business Administration (DBA)');
+    setSelectedProgramme(DOCTORAL_PROGRAMMES.dba);
     scrollToForm(`institution_${institutionName}`);
+  };
+
+  const handleProgrammeChange = (programme: DoctoralProgramme) => {
+    setSelectedProgramme(programme);
+    if (programme !== DOCTORAL_PROGRAMMES.dba) setSelectedInstitution(null);
+  };
+
+  const handleEnquireProgramme = (programme: DoctoralProgramme, source: string) => {
+    handleProgrammeChange(programme);
+    scrollToForm(source);
   };
 
   return (
@@ -48,21 +56,21 @@ export function DbaLandingClient() {
         <HeroSection
           selectedProgramme={selectedProgramme}
           selectedInstitution={selectedInstitution}
-          onProgrammeChange={setSelectedProgramme}
+          onProgrammeChange={handleProgrammeChange}
           onClearInstitution={() => setSelectedInstitution(null)}
           onScrollToForm={scrollToForm}
           qaSimulateError={false}
         />
 
-        <HighlightsBand />
+        <DoctoralPathways onEnquire={handleEnquireProgramme} />
 
         <PartnerInstitutions onEnquireInstitution={handleEnquireInstitution} />
 
-        <ComparisonAndOverview onScrollToForm={scrollToForm} />
+        <HighlightsBand />
 
         <DoctoralJourney />
 
-        <CandidateProfiles onScrollToForm={scrollToForm} />
+        <CandidateProfiles onScrollToForm={(source) => handleEnquireProgramme(DOCTORAL_PROGRAMMES.dba, source)} />
 
         <AdmissionsAndLearnifyOps />
 

@@ -29,15 +29,15 @@ export function FinalCtaSection({ onScrollToForm }: FinalCtaSectionProps) {
           START YOUR PROFILE REVIEW
         </p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Your Experience. Your Research. Your Next Chapter.
+          Discuss Your Options with an Adviser
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85">
-          Explore your eligibility, compare international DBA pathways, and discuss your next steps with a
-          LearnifyOps admissions adviser.
+          Get a complimentary review of your background and discuss next steps for DBA or PhD study or
+          Honorary Doctorate consideration.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-white/85 sm:text-sm">
-          {['Personalised guidance', 'Flexible doctoral pathways', 'Transparent programme comparison'].map(
+          {['One-to-one guidance', 'Institution-specific requirements'].map(
             (item) => (
               <span key={item} className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-brand-amber" aria-hidden="true" />

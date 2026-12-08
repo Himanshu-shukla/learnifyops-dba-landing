@@ -3,7 +3,7 @@ import { ThankYouClient } from '@/components/ThankYouClient';
 
 export const metadata: Metadata = {
   title: 'Enquiry Received | Doctor of Business Administration | LearnifyOps',
-  description: 'Thank you for your LearnifyOps DBA enquiry.',
+  description: 'Thank you for your enquiry about doctoral study or honorary recognition with LearnifyOps.',
   robots: {
     index: false,
     follow: false,

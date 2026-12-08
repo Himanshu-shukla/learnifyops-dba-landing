@@ -19,7 +19,7 @@ export default function TermsPage() {
           </Link>
           <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal hover:underline">
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to DBA Landing Page</span>
+            <span>Back to Doctoral Options</span>
           </Link>
         </div>
       </header>
@@ -32,9 +32,8 @@ export default function TermsPage() {
           <div className="mt-6 space-y-4 text-sm leading-relaxed text-brand-muted">
             <p>{SITE_CONFIG.brand.awardingDisclosure}</p>
             <p>
-              Submitting an enquiry on this portal initiates an informational profile review and does not constitute
-              an offer of admission or a binding enrolment contract. Admission eligibility, academic progression,
-              and degree awarding remain subject to the policies of the chosen partner institution.
+              Submitting an enquiry starts an informational profile review. Offers of admission, enrolment agreements
+              and honorary awards follow the relevant institution’s formal processes.
             </p>
           </div>
         </div>

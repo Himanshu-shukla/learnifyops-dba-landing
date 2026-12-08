@@ -32,6 +32,14 @@ export interface LaunchBlocker {
   detail: string;
 }
 
+export const DOCTORAL_PROGRAMMES = {
+  dba: 'Doctor of Business Administration (DBA)',
+  phd: 'Doctor of Philosophy (PhD)',
+  honorary: 'Honorary Doctorate',
+} as const;
+
+export type DoctoralProgramme = (typeof DOCTORAL_PROGRAMMES)[keyof typeof DOCTORAL_PROGRAMMES];
+
 export const SITE_CONFIG = {
   brand: {
     name: 'LearnifyOps',
@@ -42,9 +50,15 @@ export const SITE_CONFIG = {
     mainWebsiteUrl: 'https://learnifyops.com/',
     subdomainUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://apply.learnifyops.com',
     tagline:
-      'International executive education advisory, DBA pathway comparison, and admissions onboarding support for experienced professionals.',
+      'Personalised guidance on DBA and PhD programmes and Honorary Doctorate recognition.',
     awardingDisclosure:
-      'LearnifyOps provides DBA pathway comparison, admissions guidance, and onboarding support. Academic qualifications are awarded according to the arrangements of the selected institution.',
+      'LearnifyOps provides guidance on doctoral study and honorary recognition. The relevant institution sets its criteria and makes final decisions on admission and conferral.',
+  },
+
+  seo: {
+    title: 'DBA, PhD & Honorary Doctorate Enquiries | LearnifyOps',
+    description:
+      'Explore Doctor of Business Administration (DBA) and Doctor of Philosophy (PhD) programmes, or enquire about Honorary Doctorate recognition. Request a free profile review from LearnifyOps.',
   },
 
   contact: {
@@ -52,7 +66,7 @@ export const SITE_CONFIG = {
     phoneHref: 'tel:+447447177848',
     whatsappNumberRaw: '447447177848',
     whatsappPrefillMessage:
-      'Hello LearnifyOps, I am interested in exploring your Doctor of Business Administration pathways. I would like to discuss eligibility and suitable university options.',
+      'Hello LearnifyOps, I would like guidance on DBA, PhD or Honorary Doctorate options. Could we discuss which pathway suits my background and goals?',
     email: 'info@learnifyops.com',
     emailHref: 'mailto:info@learnifyops.com',
     linkedinUrl: 'https://www.linkedin.com/company/learnifyops-private-limited' as string | null,
@@ -97,31 +111,46 @@ export const SITE_CONFIG = {
   },
 
   hero: {
-    eyebrow: 'INTERNATIONAL DOCTORAL PATHWAYS',
-    headline: 'Turn Your Executive Experience into Doctoral Expertise.',
+    headline: 'Explore DBA, PhD and Honorary Doctorate Options',
     supportingText:
-      'Explore flexible Doctor of Business Administration pathways designed for experienced professionals, business leaders, and entrepreneurs. Compare international institutions and receive personalised guidance before choosing your doctoral programme.',
-    primaryCta: 'Check My Eligibility',
-    secondaryCta: 'Speak to an Admissions Adviser',
-    formHeading: 'Enquire Now',
+      'Pursue applied business research through a DBA, investigate an original research question through a PhD, or enquire about honorary recognition for distinguished contributions. A LearnifyOps adviser can help you understand the criteria and next steps.',
+    primaryCta: 'Request a Free Profile Review',
+    secondaryCta: 'Speak to an Adviser',
+    formHeading: 'Enquire About a Pathway',
     formSubheading:
-      'Takes 45 seconds. No spam — ever.',
+      'Choose the option you’d like to discuss with an adviser.',
     formSubmitLabel: 'Request My Free Profile Review',
     advantages: [
-      '24–48 month flexible DBA pathways',
-      'Online and executive-friendly study options',
-      'Six international partner institutions',
-      'Complimentary 1:1 profile assessment',
-      'Eligibility response within 24 hours',
+      'Complimentary one-to-one profile review',
+      'Guidance on institution-specific criteria',
     ],
   },
 
-  programmeOptions: [
-    'Doctor of Business Administration (DBA)',
-    'Doctor of Philosophy (PhD)',
-    'Honorary Doctorate (Honorary DBA)',
-    'Masters',
-    'Bachelors',
+  doctoralPathways: [
+    {
+      id: 'dba',
+      name: DOCTORAL_PROGRAMMES.dba,
+      description: 'Apply doctoral research to a business or management challenge from your professional practice.',
+      profile: 'Experienced leaders, managers, founders and consultants.',
+      review: 'Discuss your experience, research idea and available study formats. Featured DBA pathways typically span 24–48 months, depending on the institution.',
+      cta: 'Enquire About a DBA',
+    },
+    {
+      id: 'phd',
+      name: DOCTORAL_PROGRAMMES.phd,
+      description: 'Investigate an original research question and contribute new knowledge to your field.',
+      profile: 'Candidates interested in sustained, independent research in a chosen discipline.',
+      review: 'Discuss your academic background, proposed research topic and how it aligns with available supervision and entry requirements.',
+      cta: 'Enquire About a PhD',
+    },
+    {
+      id: 'honorary',
+      name: DOCTORAL_PROGRAMMES.honorary,
+      description: 'An institutional honour that recognises distinguished achievements or contributions to a profession, field or community.',
+      profile: 'Individuals with a documented record of significant professional, public or community impact.',
+      review: 'Discuss your contributions and the institution’s criteria, evidence requirements and nomination process, where applicable.',
+      cta: 'Enquire About Honorary Recognition',
+    },
   ] as const,
 
   images: {
@@ -135,7 +164,7 @@ export const SITE_CONFIG = {
     },
     admissionsConsultation: {
       src: 'https://learnifyops.com/assets/dba-admissions-hero-v2.webp',
-      alt: 'One-to-one DBA admissions consultation with an academic adviser',
+      alt: 'One-to-one consultation with an education adviser',
     },
     academicAchievement: {
       src: 'https://learnifyops.com/assets/Globally-Recognised-Degree.webp',
@@ -152,11 +181,11 @@ export const SITE_CONFIG = {
   },
 
   highlightsStrip: [
-    { metric: '24–48 Months', label: 'Flexible doctoral pathways' },
-    { metric: '6 Institutions', label: 'International partner network' },
-    { metric: '1:1 Guidance', label: 'Personalised admissions assessment' },
-    { metric: 'Online', label: 'Executive-friendly study options' },
-    { metric: '24 Hours', label: 'Eligibility response target' },
+    { metric: '24–48 Months', label: 'Typical DBA duration' },
+    { metric: '6 Institutions', label: 'Featured DBA institutions' },
+    { metric: '1:1 Guidance', label: 'Personalised profile review' },
+    { metric: 'Online', label: 'DBA study options where available' },
+    { metric: '24 Hours', label: 'Enquiry response target' },
   ],
 
   partnerInstitutions: [
@@ -309,51 +338,6 @@ export const SITE_CONFIG = {
     },
   ],
 
-  dbaVsPhdRows: [
-    {
-      dimension: 'Primary Academic Focus',
-      dba: 'Applied business & management research solving real organisational challenges',
-      phd: 'Theoretical research expanding foundational academic literature',
-    },
-    {
-      dimension: 'Typical Candidate Profile',
-      dba: 'Experienced managers, executives, founders, and senior practitioners',
-      phd: 'Aspiring full-time university researchers and academic faculty',
-    },
-    {
-      dimension: 'Study Format & Pacing',
-      dba: 'Flexible online or part-time pathways built around active careers',
-      phd: 'Predominantly full-time, campus-resident academic cohorts',
-    },
-    {
-      dimension: 'Indicative Duration',
-      dba: '24–48 months, depending on selected institution and research pace',
-      phd: 'Typically 4–6 years full-time',
-    },
-    {
-      dimension: 'Research Output',
-      dba: 'Applied doctoral dissertation addressing executive or industry problems',
-      phd: 'Theoretical thesis contributing new abstract models to academia',
-    },
-    {
-      dimension: 'Career Context',
-      dba: 'Designed to integrate with ongoing executive, consulting, or board work',
-      phd: 'Primarily structured around academic tenure-track progression',
-    },
-  ],
-
-  programmeOverviewRows: [
-    { label: 'Qualification', value: 'Doctor of Business Administration (DBA)' },
-    { label: 'Duration', value: '24–48 months, depending on selected institution' },
-    { label: 'Study Format', value: 'Flexible online or part-time options, where available' },
-    { label: 'Language of Study', value: 'Confirmed per selected institution requirements' },
-    { label: 'Academic Focus', value: 'Applied business and management research' },
-    { label: 'Candidate Profile', value: 'Experienced professionals, leaders, and entrepreneurs' },
-    { label: 'Final Assessment', value: 'Institution-specific doctoral dissertation & review requirements' },
-    { label: 'Awarding Institution', value: 'Selected partner institution, subject to confirmed arrangements' },
-    { label: 'Admissions Entry', value: 'Complimentary 1:1 profile review & eligibility assessment' },
-  ],
-
   doctoralJourneyStages: [
     {
       stage: '01',
@@ -445,54 +429,54 @@ export const SITE_CONFIG = {
     {
       step: '01',
       title: 'Submit Your Enquiry',
-      description: 'Share your contact details and primary interest through our short profile review form.',
+      description: 'Select DBA, PhD or Honorary Doctorate and share your contact details.',
     },
     {
       step: '02',
       title: 'Complimentary Profile Review',
-      description: 'Speak 1:1 with a LearnifyOps admissions adviser to discuss your leadership background and research goals.',
+      description: 'Speak with an adviser about your background, your research interests or the contributions you’d like considered for honorary recognition.',
     },
     {
       step: '03',
-      title: 'Compare Suitable Pathways',
-      description: 'Evaluate relevant partner institutions side by side across research focus, pacing, and delivery format.',
+      title: 'Review Institution Criteria',
+      description: 'Discuss entry requirements and supervision for academic study, or the institution’s criteria and process for honorary recognition.',
     },
     {
       step: '04',
-      title: 'Review Eligibility & Recognition',
-      description: 'Examine entry requirements, awarding arrangements, and jurisdictional recognition considerations.',
+      title: 'Confirm the Awarding Arrangements',
+      description: 'Check who confers the degree or honour and how it may be recognised for your intended use.',
     },
     {
       step: '05',
-      title: 'Institutional Application & Enrolment',
-      description: 'Proceed with guided documentation and onboarding through the selected institution’s formal admissions process.',
+      title: 'Prepare Your Next Step',
+      description: 'Your adviser can help you prepare documents for an academic application or an honorary nomination, where applicable.',
     },
   ],
 
   whyLearnifyOpsPillars: [
     {
-      title: 'Personalised Admissions Guidance',
-      description: 'Dedicated 1:1 conversations focused on matching your career stage and research direction rather than generic scripts.',
+      title: 'Personalised Guidance',
+      description: 'Discuss your qualifications, professional experience, research interests or record of contribution in a one-to-one review.',
     },
     {
-      title: 'International Pathway Comparison',
-      description: 'Compare six partner institutions objectively across research focus, study format, and admissions criteria in one place.',
+      title: 'Institution and Programme Options',
+      description: 'Compare available academic pathways by research focus, study format and entry criteria.',
     },
     {
-      title: 'Programme & Research Alignment',
-      description: 'Clarify whether your proposed management topic aligns with a specific institution’s supervisory and methodological scope.',
+      title: 'Research Fit',
+      description: 'Discuss how your proposed DBA or PhD topic aligns with an institution’s research areas and supervision.',
     },
     {
-      title: 'Transparent Pathway & Recognition Discussions',
-      description: 'Open conversations about programme structures, awarding arrangements, and jurisdiction-specific recognition checks.',
+      title: 'Awarding Arrangements and Recognition',
+      description: 'Identify the awarding institution and check how the degree or honour is recognised for your purpose.',
     },
     {
-      title: 'Built for Working Professionals',
-      description: 'Responsive scheduling and practical admissions support tailored to executives balancing demanding work calendars.',
+      title: 'Honorary Recognition Criteria',
+      description: 'Learn what an institution considers and how to document your contributions for review.',
     },
     {
-      title: 'Guided Application & Onboarding',
-      description: 'Structured checklist support from initial profile assessment through formal submission to your chosen institution.',
+      title: 'Document Preparation',
+      description: 'Get guidance on what to prepare for an academic application or honorary consideration.',
     },
   ],
 
@@ -507,7 +491,25 @@ export const SITE_CONFIG = {
       id: 'dba-vs-phd',
       question: 'How is a DBA different from a PhD?',
       answer:
-        'While both are doctoral pathways involving structured research and a dissertation, a PhD typically centres on theoretical contributions for full-time academic careers, whereas a DBA focuses on applied business research designed to fit around senior professional practice.',
+        'Both are earned doctorates based on original research. A DBA applies research to business and management practice. A PhD contributes new knowledge to a discipline and may involve theoretical, empirical or applied research.',
+    },
+    {
+      id: 'phd-entry',
+      question: 'What should I prepare for a PhD enquiry?',
+      answer:
+        'Be ready to discuss your academic qualifications, research interests and a possible topic. Your adviser can help clarify whether the institution asks for a research proposal or other supporting documents, and what supervision is available.',
+    },
+    {
+      id: 'honorary-doctorate',
+      question: 'What is an Honorary Doctorate?',
+      answer:
+        'An Honorary Doctorate is an honour conferred by an institution for distinguished contributions to a profession, field or community. It is conferred through an institutional honours process. The DBA and PhD are earned academic degrees awarded after completing a doctoral programme.',
+    },
+    {
+      id: 'honorary-consideration',
+      question: 'How does Honorary Doctorate consideration work?',
+      answer:
+        'An adviser can help you understand the institution’s criteria, any nomination process and the evidence it may request. The institution assesses the contribution and makes the final decision on conferral.',
     },
     {
       id: 'work-full-time',
@@ -517,33 +519,32 @@ export const SITE_CONFIG = {
     },
     {
       id: 'duration',
-      question: 'How long does the programme take?',
+      question: 'How long do DBA and PhD programmes take?',
       answer:
-        'Depending on the selected institution, prior academic background, and your individual research pace, DBA pathways typically span between 24 and 48 months.',
+        'The featured DBA pathways typically span 24–48 months, depending on the institution and research pace. PhD timelines depend on the institution, discipline and study format. Ask your adviser about the expected timeline for the option you’re considering.',
     },
     {
       id: 'entry-requirements',
-      question: 'What are the entry requirements?',
+      question: 'What are the DBA entry requirements?',
       answer:
         'Entry criteria vary by partner institution. Candidates are generally assessed on a combination of prior academic qualifications, senior managerial or leadership experience, English language proficiency, and alignment of a preliminary research interest. Professional experience alone does not guarantee admission; final decisions always rest with the relevant institution.',
     },
     {
       id: 'need-mba',
-      question: "Do I need an MBA or master's degree?",
+      question: "Do I need an MBA or master's degree for a DBA?",
       answer:
         "Many partner institutions require a recognised master's degree or MBA, while certain pathways may consider candidates with an undergraduate degree alongside substantial senior executive experience subject to institutional academic review. Our profile review clarifies which options fit your specific qualifications.",
     },
     {
       id: 'which-institutions',
-      question: 'Which institutions can I choose from?',
+      question: 'Which institutions are featured for the DBA?',
       answer:
         'LearnifyOps helps you compare six international partner institutions: Kennedy University, Birchwood University, Florida Coastal University, London School of Business and Science, Dunster Business School, and EMIT. Programme structure, research focus, and eligibility differ across each institution.',
     },
     {
       id: 'who-awards',
-      question: 'Who awards the DBA qualification?',
-      answer:
-        'LearnifyOps does not directly award doctoral degrees. LearnifyOps provides DBA pathway comparison, admissions guidance, and onboarding support; academic qualifications are awarded according to the formal arrangements of the partner institution you select and enrol with.',
+      question: 'Who awards the degree or honour?',
+      answer: 'Your adviser can confirm the awarding institution for the option you’re considering. The relevant institution makes final admission and conferral decisions according to its own policies.',
     },
     {
       id: 'accreditation-recognition',
@@ -553,21 +554,15 @@ export const SITE_CONFIG = {
     },
     {
       id: 'research-process',
-      question: 'What does the doctoral research process involve?',
+      question: 'What does the DBA research process involve?',
       answer:
         'While exact modules vary by institution, candidates typically progress through academic foundations, qualitative and quantitative research methodology, a formal research proposal, applied data collection and analysis, and final dissertation submission and review or defence where required.',
     },
     {
       id: 'admissions-assessment',
-      question: 'How does the admissions assessment work?',
+      question: 'What happens during my free profile review?',
       answer:
-        'After you submit your enquiry, a LearnifyOps admissions adviser conducts a complimentary 1:1 profile review covering your career background, qualifications, and research goals, then presents suitable partner pathways and guides you through the chosen institution’s formal application requirements.',
-    },
-    {
-      id: 'discuss-eligibility',
-      question: 'Can I discuss my eligibility before applying?',
-      answer:
-        'Yes. Checking your eligibility and comparing institutions before committing to a formal application is the core purpose of our complimentary profile review.',
+        'A LearnifyOps adviser discusses your background and what you’re aiming for. For DBA or PhD enquiries, you can review academic requirements and research fit. For honorary recognition, you can review the institution’s criteria and any supporting evidence it may ask for.',
     },
   ] as FaqItem[],
 
