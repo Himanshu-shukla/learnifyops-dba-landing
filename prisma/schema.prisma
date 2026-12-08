@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model DbaLead {
+  lead_id              String   @id @default(cuid())
+  full_name            String
+  email                String
+  phone_country_code   String
+  phone_number         String
+  programme_interest   String
+  institution_interest String?
+  lead_source          String   @default("DBA Google Ads Landing Page")
+  lead_status          String   @default("New")
+  landing_page_url     String?
+  referring_url        String?
+  utm_source           String?
+  utm_medium           String?
+  utm_campaign         String?
+  utm_term             String?
+  utm_content          String?
+  gclid                String?
+  gbraid               String?
+  wbraid               String?
+  consent_status       String
+  consent_timestamp    DateTime
+  privacy_policy_version String
+  marketing_opt_in     Boolean  @default(false)
+  idempotency_key      String   @unique
+  crm_sync_status      String   @default("PENDING")
+  email_notify_status  String   @default("PENDING")
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+
+  @@index([email])
+  @@index([created_at])
+  @@index([lead_status])
+  @@map("dba_leads")
+}
