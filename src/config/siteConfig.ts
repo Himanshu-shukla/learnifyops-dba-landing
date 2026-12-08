@@ -2,6 +2,7 @@ export interface PartnerInstitution {
   id: string;
   name: string;
   monogram: string;
+  image: { src: string; position?: string };
   category: 'strategy' | 'innovation';
   categoryLabel: string;
   location: string | null; // Display only when independently verified
@@ -193,6 +194,7 @@ export const SITE_CONFIG = {
       id: 'kennedy-university',
       name: 'Kennedy University',
       monogram: 'KU',
+      image: { src: '/assets/universities/kennedy-university.webp' },
       category: 'strategy',
       categoryLabel: 'Strategy & Governance',
       location: null,
@@ -210,6 +212,7 @@ export const SITE_CONFIG = {
       id: 'birchwood-university',
       name: 'Birchwood University',
       monogram: 'BU',
+      image: { src: '/assets/universities/birchwood-university.webp' },
       category: 'innovation',
       categoryLabel: 'Innovation & Transformation',
       location: null,
@@ -227,6 +230,7 @@ export const SITE_CONFIG = {
       id: 'florida-coastal-university',
       name: 'Florida Coastal University',
       monogram: 'FCU',
+      image: { src: '/assets/universities/florida-coastal-university.webp', position: 'center 34%' },
       category: 'strategy',
       categoryLabel: 'Global Leadership',
       location: null,
@@ -244,6 +248,7 @@ export const SITE_CONFIG = {
       id: 'london-school-of-business-and-science',
       name: 'London School of Business and Science',
       monogram: 'LSBS',
+      image: { src: '/assets/universities/london-school-of-business-and-science.webp' },
       category: 'strategy',
       categoryLabel: 'Executive Research',
       location: null,
@@ -261,6 +266,7 @@ export const SITE_CONFIG = {
       id: 'dunster-business-school',
       name: 'Dunster Business School',
       monogram: 'DBS',
+      image: { src: '/assets/universities/dunster-business-school.webp' },
       category: 'strategy',
       categoryLabel: 'International Business',
       location: null,
@@ -278,6 +284,7 @@ export const SITE_CONFIG = {
       id: 'emit',
       name: 'EMIT',
       monogram: 'EMIT',
+      image: { src: '/assets/universities/emit.webp' },
       category: 'innovation',
       categoryLabel: 'Technology & Enterprise',
       location: null,
