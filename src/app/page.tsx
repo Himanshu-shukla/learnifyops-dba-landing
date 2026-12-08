@@ -1,6 +1,6 @@
 import React from 'react';
-import { DbaLandingClient } from '@/components/DbaLandingClient';
+import { DoctoralLandingClient } from '@/components/DoctoralLandingClient';
 
 export default function HomePage() {
-  return <DbaLandingClient />;
+  return <DoctoralLandingClient />;
 }

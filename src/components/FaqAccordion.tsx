@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { pushDataLayerEvent } from '@/lib/tracking';
 
 export function FaqAccordion() {
-  const [openId, setOpenId] = useState<string | null>(SITE_CONFIG.faqs[0].id);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const toggleItem = (id: string, question: string) => {
     const next = openId === id ? null : id;
@@ -21,59 +21,56 @@ export function FaqAccordion() {
   };
 
   return (
-    <section id="faq" className="border-t border-brand-border bg-brand-mist/70 py-16 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-            FREQUENTLY ASKED QUESTIONS
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-brand-obsidian sm:text-4xl">
-            Clear Answers Before You Apply
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
-            Common questions about DBA and PhD study, eligibility and Honorary Doctorate recognition.
-          </p>
-        </div>
+    <section id="faq" aria-labelledby="faq-title" className="border-t border-brand-border bg-brand-mist/70 py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="faq-title" className="font-display text-3xl font-bold tracking-tight text-brand-obsidian sm:text-4xl">
+          Questions Before You Enquire
+        </h2>
 
-        <div className="mt-10 divide-y divide-brand-border overflow-hidden rounded-3xl border border-brand-border bg-white shadow-sm">
-          {SITE_CONFIG.faqs.map((item) => {
-            const isOpen = openId === item.id;
-            const panelId = `faq-panel-${item.id}`;
-            const buttonId = `faq-btn-${item.id}`;
-            return (
-              <div key={item.id}>
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggleItem(item.id, item.question)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-brand-mist/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
-                  >
-                    <span className="font-display text-sm font-bold text-brand-obsidian sm:text-base">
-                      {item.question}
-                    </span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-brand-teal transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </h3>
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  hidden={!isOpen}
-                  className="px-6 pb-5 pt-0.5 text-sm leading-relaxed text-brand-muted"
-                >
-                  {item.answer}
-                </div>
+        <div className="mt-8 grid items-start gap-5 md:grid-cols-2">
+          {SITE_CONFIG.faqGroups.map((group) => (
+            <div key={group.title} className="overflow-hidden rounded-3xl border border-brand-border bg-white shadow-sm">
+              <h3 className="border-b border-brand-border px-5 py-4 font-display text-lg font-bold text-brand-obsidian sm:px-6">
+                {group.title}
+              </h3>
+              <div className="divide-y divide-brand-border">
+                {group.items.map((item) => {
+                  const isOpen = openId === item.id;
+                  const panelId = `faq-panel-${item.id}`;
+                  const buttonId = `faq-btn-${item.id}`;
+                  return (
+                    <div key={item.id}>
+                      <h4>
+                        <button
+                          id={buttonId}
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          onClick={() => toggleItem(item.id, item.question)}
+                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-brand-mist/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal sm:px-6"
+                        >
+                          <span className="text-sm font-semibold text-brand-ink">{item.question}</span>
+                          <ChevronDown
+                            className={`h-4 w-4 shrink-0 text-brand-teal ${isOpen ? 'rotate-180' : ''}`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </h4>
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        hidden={!isOpen}
+                        className="px-5 pb-5 text-sm leading-relaxed text-brand-muted sm:px-6"
+                      >
+                        {item.answer}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

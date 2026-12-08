@@ -4,11 +4,10 @@ import React, { useState } from 'react';
 import { DOCTORAL_PROGRAMMES, type DoctoralProgramme } from '@/config/siteConfig';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
-import { HighlightsBand } from '@/components/HighlightsBand';
 import { PartnerInstitutions } from '@/components/PartnerInstitutions';
 import { DoctoralPathways } from '@/components/DoctoralPathways';
 import { DoctoralJourney } from '@/components/DoctoralJourney';
-import { CandidateProfiles } from '@/components/CandidateProfiles';
+import { ProfileReviewPreparation } from '@/components/ProfileReviewPreparation';
 import { AdmissionsAndLearnifyOps } from '@/components/AdmissionsAndLearnifyOps';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCtaSection } from '@/components/FinalCtaSection';
@@ -16,7 +15,7 @@ import { Footer } from '@/components/Footer';
 import { FloatingContacts } from '@/components/FloatingContacts';
 import { pushDataLayerEvent } from '@/lib/tracking';
 
-export function DbaLandingClient() {
+export function DoctoralLandingClient() {
   const [selectedProgramme, setSelectedProgramme] = useState<DoctoralProgramme | ''>('');
   const [selectedInstitution, setSelectedInstitution] = useState<string | null>(null);
 
@@ -64,13 +63,14 @@ export function DbaLandingClient() {
 
         <DoctoralPathways onEnquire={handleEnquireProgramme} />
 
-        <PartnerInstitutions onEnquireInstitution={handleEnquireInstitution} />
-
-        <HighlightsBand />
-
         <DoctoralJourney />
 
-        <CandidateProfiles onScrollToForm={(source) => handleEnquireProgramme(DOCTORAL_PROGRAMMES.dba, source)} />
+        <ProfileReviewPreparation />
+
+        <PartnerInstitutions
+          onEnquireInstitution={handleEnquireInstitution}
+          onEnquireProgramme={handleEnquireProgramme}
+        />
 
         <AdmissionsAndLearnifyOps />
 

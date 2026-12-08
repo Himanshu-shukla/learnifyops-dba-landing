@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/siteConfig';
 import { WhatsAppIcon } from '@/components/Icons';
 import { pushDataLayerEvent } from '@/lib/tracking';
@@ -25,29 +25,15 @@ export function FinalCtaSection({ onScrollToForm }: FinalCtaSectionProps) {
       </div>
 
       <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-amber">
-          START YOUR PROFILE REVIEW
-        </p>
-        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Discuss Your Options with an Adviser
+        <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Request a Personal Profile Review
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85">
-          Get a complimentary review of your background and discuss next steps for DBA or PhD study or
-          Honorary Doctorate consideration.
+          Discuss your case with a LearnifyOps adviser. We’ll help you understand the entry and research requirements
+          for a DBA or PhD, or the nomination criteria for Honorary Doctorate consideration.
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-white/85 sm:text-sm">
-          {['One-to-one guidance', 'Institution-specific requirements'].map(
-            (item) => (
-              <span key={item} className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-brand-amber" aria-hidden="true" />
-                <span>{item}</span>
-              </span>
-            )
-          )}
-        </div>
-
-        <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
           <button
             type="button"
             onClick={() => onScrollToForm('final_cta_primary')}

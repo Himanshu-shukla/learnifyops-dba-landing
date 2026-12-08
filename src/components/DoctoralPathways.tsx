@@ -13,8 +13,11 @@ export function DoctoralPathways({ onEnquire }: DoctoralPathwaysProps) {
     <section id="programme-overview" className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl font-bold tracking-tight text-brand-obsidian sm:text-4xl">
-          Compare Your Doctoral Options
+          Compare the Three Pathways
         </h2>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-brand-muted">
+          Explore a professional doctorate in business, a research doctorate in your discipline or honorary recognition for distinguished contributions.
+        </p>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {SITE_CONFIG.doctoralPathways.map((pathway) => (
@@ -22,7 +25,8 @@ export function DoctoralPathways({ onEnquire }: DoctoralPathwaysProps) {
               key={pathway.id}
               className="flex flex-col rounded-3xl border border-brand-border border-t-4 border-t-brand-teal bg-brand-mist/40 p-6 shadow-editorial-card sm:p-8"
             >
-              <h3 className="font-display text-xl font-bold text-brand-obsidian">
+              <p className="text-xs font-semibold text-brand-teal">{pathway.awardType}</p>
+              <h3 className="mt-2 font-display text-xl font-bold text-brand-obsidian">
                 {pathway.name}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-brand-muted">{pathway.description}</p>
@@ -32,8 +36,8 @@ export function DoctoralPathways({ onEnquire }: DoctoralPathwaysProps) {
                   <dd className="mt-1 text-brand-muted">{pathway.profile}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-brand-obsidian">What to discuss in your review</dt>
-                  <dd className="mt-1 text-brand-muted">{pathway.review}</dd>
+                  <dt className="font-semibold text-brand-obsidian">Outcome</dt>
+                  <dd className="mt-1 text-brand-muted">{pathway.outcome}</dd>
                 </div>
               </dl>
               <button
