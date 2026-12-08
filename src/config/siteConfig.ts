@@ -101,7 +101,7 @@ export const SITE_CONFIG = {
     headline: 'Turn Your Executive Experience into Doctoral Expertise.',
     supportingText:
       'Explore flexible Doctor of Business Administration pathways designed for experienced professionals, business leaders, and entrepreneurs. Compare international institutions and receive personalised guidance before choosing your doctoral programme.',
-    primaryCta: 'Check My DBA Eligibility',
+    primaryCta: 'Check My Eligibility',
     secondaryCta: 'Speak to an Admissions Adviser',
     formHeading: 'Enquire Now',
     formSubheading:
