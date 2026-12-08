@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.brand.subdomainUrl),
   title: 'Doctor of Business Administration (DBA) | LearnifyOps',
   description:
-    'Explore flexible international DBA pathways for working professionals. Compare partner institutions, programme fees and eligibility with a complimentary LearnifyOps profile review.',
+    'Explore flexible international DBA pathways for working professionals. Compare partner institutions and eligibility with a complimentary LearnifyOps profile review.',
   alternates: {
     canonical: SITE_CONFIG.brand.subdomainUrl,
   },

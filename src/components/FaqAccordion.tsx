@@ -31,8 +31,7 @@ export function FaqAccordion() {
             Clear Answers Before You Apply
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
-            Everything prospective DBA candidates typically ask about eligibility, recognition, study format, and
-            tuition.
+            Everything prospective DBA candidates typically ask about eligibility, recognition, and study format.
           </p>
         </div>
 

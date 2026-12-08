@@ -1,4 +1,4 @@
-# Deployment Guide — `dba.learnifyops.com`
+# Deployment Guide — `apply.learnifyops.com`
 
 This application is isolated so it can run alongside `learnifyops.com` on a VPS (Ubuntu + Nginx + PM2 + Certbot) or managed Node host without modifying existing production routes or tables.
 
@@ -27,11 +27,11 @@ pm2 save
 ```
 *(Runs on port `3005` by default per `package.json`, avoiding conflicts with port `3000`.)*
 
-## 4. Nginx Reverse Proxy (`/etc/nginx/sites-available/dba.learnifyops.com`)
+## 4. Nginx Reverse Proxy (`/etc/nginx/sites-available/apply.learnifyops.com`)
 ```nginx
 server {
     listen 80;
-    server_name dba.learnifyops.com;
+    server_name apply.learnifyops.com;
 
     location / {
         proxy_pass http://127.0.0.1:3005;
@@ -48,11 +48,11 @@ server {
 ```
 Enable site & issue SSL via Certbot:
 ```bash
-sudo ln -s /etc/nginx/sites-available/dba.learnifyops.com /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/apply.learnifyops.com /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d dba.learnifyops.com
+sudo certbot --nginx -d apply.learnifyops.com
 ```
 
 ## 5. Health Check & Rollback
-- **Health endpoint:** `curl -I https://dba.learnifyops.com/api/health` → expects HTTP `200` with `{"status":"ok"}`.
+- **Health endpoint:** `curl -I https://apply.learnifyops.com/api/health` → expects HTTP `200` with `{"status":"ok"}`.
 - **Rollback:** Keep previous release directory or Git tag, switch symlink / `git checkout <prev-tag>`, run `npm run build && pm2 reload learnifyops-dba`.

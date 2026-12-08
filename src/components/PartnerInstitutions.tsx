@@ -141,7 +141,7 @@ export function PartnerInstitutions({ onEnquireInstitution }: PartnerInstitution
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
           <p>
             <strong className="font-semibold text-brand-ink">Institutional Transparency Notice:</strong>{' '}
-            Programme structure, awarding arrangements, fees, study duration, entry criteria, and academic or
+            Programme structure, awarding arrangements, study duration, entry criteria, and academic or
             professional recognition vary by institution and jurisdiction. Specific institutional standing and
             awarding details are reviewed transparently during your 1:1 profile consultation.
           </p>

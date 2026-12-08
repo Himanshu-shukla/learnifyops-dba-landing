@@ -8,14 +8,12 @@ import { HighlightsBand } from '@/components/HighlightsBand';
 import { PartnerInstitutions } from '@/components/PartnerInstitutions';
 import { ComparisonAndOverview } from '@/components/ComparisonAndOverview';
 import { DoctoralJourney } from '@/components/DoctoralJourney';
-import { TuitionSection } from '@/components/TuitionSection';
 import { CandidateProfiles } from '@/components/CandidateProfiles';
 import { AdmissionsAndLearnifyOps } from '@/components/AdmissionsAndLearnifyOps';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCtaSection } from '@/components/FinalCtaSection';
 import { Footer } from '@/components/Footer';
 import { FloatingContacts } from '@/components/FloatingContacts';
-import { QaInspector } from '@/components/QaInspector';
 import { pushDataLayerEvent } from '@/lib/tracking';
 
 export function DbaLandingClient() {
@@ -23,8 +21,6 @@ export function DbaLandingClient() {
     (typeof SITE_CONFIG.programmeOptions)[number]
   >(SITE_CONFIG.programmeOptions[0]);
   const [selectedInstitution, setSelectedInstitution] = useState<string | null>(null);
-  const [qaPreviewVerifiedPricing, setQaPreviewVerifiedPricing] = useState(false);
-  const [qaSimulateError, setQaSimulateError] = useState(false);
 
   const scrollToForm = (source: string) => {
     pushDataLayerEvent('cta_click', { cta_source: source }, { requireAnalyticsConsent: true });
@@ -44,11 +40,6 @@ export function DbaLandingClient() {
     scrollToForm(`institution_${institutionName}`);
   };
 
-  const handlePricingCtaClick = () => {
-    setSelectedProgramme('Doctor of Business Administration (DBA)');
-    scrollToForm('tuition_fee_breakdown');
-  };
-
   return (
     <div className="min-h-screen bg-white text-brand-ink">
       <Header onScrollToForm={scrollToForm} />
@@ -60,8 +51,7 @@ export function DbaLandingClient() {
           onProgrammeChange={setSelectedProgramme}
           onClearInstitution={() => setSelectedInstitution(null)}
           onScrollToForm={scrollToForm}
-          qaPreviewVerifiedPricing={qaPreviewVerifiedPricing}
-          qaSimulateError={qaSimulateError}
+          qaSimulateError={false}
         />
 
         <HighlightsBand />
@@ -71,11 +61,6 @@ export function DbaLandingClient() {
         <ComparisonAndOverview onScrollToForm={scrollToForm} />
 
         <DoctoralJourney />
-
-        <TuitionSection
-          onPricingCtaClick={handlePricingCtaClick}
-          qaPreviewVerifiedPricing={qaPreviewVerifiedPricing}
-        />
 
         <CandidateProfiles onScrollToForm={scrollToForm} />
 
@@ -89,13 +74,6 @@ export function DbaLandingClient() {
       <Footer />
 
       <FloatingContacts onScrollToForm={scrollToForm} />
-
-      <QaInspector
-        qaPreviewVerifiedPricing={qaPreviewVerifiedPricing}
-        onTogglePreviewPricing={() => setQaPreviewVerifiedPricing((p) => !p)}
-        qaSimulateError={qaSimulateError}
-        onToggleSimulateError={() => setQaSimulateError((p) => !p)}
-      />
     </div>
   );
 }

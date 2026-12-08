@@ -15,7 +15,7 @@ import {
   SITE_CONFIG,
 } from '@/config/siteConfig';
 
-import { WhatsAppIcon } from '@/components/Icons';
+import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from '@/components/Icons';
 import { useConsent } from '@/components/ConsentManager';
 
 import {
@@ -42,24 +42,15 @@ const NEXT_STEPS = [
     step: '03',
     title: 'Explore your options',
     detail:
-      'Compare suitable universities, programme structures, fees and entry requirements before making a decision.',
+      'Compare suitable universities, programme structures and entry requirements before making a decision.',
   },
 ] as const;
-
-type ConversionStatus =
-  | 'pending'
-  | 'fired'
-  | 'deduplicated'
-  | 'direct_visit';
 
 export function ThankYouClient() {
   const { isBannerVisible } = useConsent();
 
   const [receipt, setReceipt] =
     useState<ConversionReceipt | null>(null);
-
-  const [conversionStatus, setConversionStatus] =
-    useState<ConversionStatus>('pending');
 
   const hasProcessedReceipt = useRef(false);
 
@@ -72,7 +63,6 @@ export function ThankYouClient() {
     const stored = consumeConversionReceipt();
 
     if (!stored) {
-      setConversionStatus('direct_visit');
       return;
     }
 
@@ -94,10 +84,6 @@ export function ThankYouClient() {
         },
         { requireAnalyticsConsent: true }
       );
-
-      setConversionStatus('fired');
-    } else {
-      setConversionStatus('deduplicated');
     }
   }, []);
 
@@ -259,8 +245,8 @@ export function ThankYouClient() {
                 <p className="mt-2 text-[14px] leading-[1.7] text-brand-muted">
 
                   Start a conversation on WhatsApp about
-                  eligibility, programme fees or your
-                  available university options.
+                  eligibility or your available university
+                  options.
 
                 </p>
 
@@ -456,22 +442,6 @@ export function ThankYouClient() {
 
           </div>
 
-          {/* DEVELOPMENT ONLY */}
-
-          {process.env.NODE_ENV !== 'production' && (
-
-            <div className="mt-8 border-t border-brand-border pt-4 text-[11px] text-brand-muted">
-
-              Development · Tracking status:{' '}
-
-              <span className="font-mono font-medium text-brand-obsidian">
-                {conversionStatus}
-              </span>
-
-            </div>
-
-          )}
-
         </div>
 
       </main>
@@ -484,16 +454,40 @@ export function ThankYouClient() {
 
           <p>
 
-            © {new Date().getFullYear()} LearnifyOps.
+            © {new Date().getFullYear()} {SITE_CONFIG.brand.legalName}.
             All rights reserved.
 
           </p>
 
-          <p>
+          <div className="flex items-center gap-3">
 
-            Executive Education & Admissions Advisory
+            <span>Executive Education & Admissions Advisory</span>
 
-          </p>
+            {SITE_CONFIG.contact.instagramUrl && (
+              <a
+                href={SITE_CONFIG.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LearnifyOps on Instagram"
+                className="text-brand-muted transition-colors hover:text-brand-teal"
+              >
+                <InstagramIcon className="h-4 w-4" />
+              </a>
+            )}
+
+            {SITE_CONFIG.contact.linkedinUrl && (
+              <a
+                href={SITE_CONFIG.contact.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LearnifyOps on LinkedIn"
+                className="text-brand-muted transition-colors hover:text-brand-teal"
+              >
+                <LinkedInIcon className="h-4 w-4" />
+              </a>
+            )}
+
+          </div>
 
         </div>
 

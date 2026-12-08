@@ -2,7 +2,7 @@
   "name": "learnifyops-dba-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "Production-ready Next.js Google Ads DBA landing page for LearnifyOps (dba.learnifyops.com)",
+  "description": "Production-ready Next.js Google Ads DBA landing page for LearnifyOps (apply.learnifyops.com)",
   "scripts": {
     "dev": "next dev -p 3005",
     "build": "next build",

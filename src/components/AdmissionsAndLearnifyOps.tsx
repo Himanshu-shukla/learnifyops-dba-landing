@@ -75,7 +75,7 @@ export function AdmissionsAndLearnifyOps() {
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm leading-relaxed text-brand-muted">
-                Choosing a doctoral pathway involves significant time and financial commitment. LearnifyOps helps
+                Choosing a doctoral pathway is a significant professional and academic commitment. LearnifyOps helps
                 you compare institutions objectively before you commit.
               </p>
             </div>

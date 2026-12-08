@@ -1,4 +1,4 @@
-# LearnifyOps — Executive DBA Google Ads Landing Page (`dba.learnifyops.com`)
+# LearnifyOps — Executive DBA Google Ads Landing Page (`apply.learnifyops.com`)
 
 Production-ready Next.js 15 (App Router, TypeScript, Tailwind CSS) landing page engineered specifically for high-intent Doctor of Business Administration (DBA) Google Ads traffic, combining the conversion architecture of Golden Gate University's Online DBA layout with the **LearnifyOps.com** visual design system.
 
@@ -25,7 +25,7 @@ npm run dev
 Update pricing, legal entity details, social links, partner institutions, A/B-testable headlines, and FAQ content from a single file: `src/config/siteConfig.ts`.
 
 ## Unresolved Production Launch Blockers
-Before pointing live paid Google Ads traffic to `dba.learnifyops.com`, resolve these items in `src/config/siteConfig.ts` and `.env.production`:
+Before pointing live paid Google Ads traffic to `apply.learnifyops.com`, resolve these items in `src/config/siteConfig.ts` and `.env.production`:
 1. **Verified Pricing:** Populate `SITE_CONFIG.pricing` (`startingFee`, `monthlyInstalment`, `depositAmount`, `instalmentDurationMonths`) and set `isVerified: true`.
 2. **Corporate Registration & Registered Office:** Populate `companyRegistrationNumber` and `registeredAddress`.
 3. **Legal Documents:** Replace placeholder copy in `src/app/privacy-policy/page.tsx` and `src/app/terms/page.tsx` with approved company legal text.

@@ -35,12 +35,12 @@ export interface LaunchBlocker {
 export const SITE_CONFIG = {
   brand: {
     name: 'LearnifyOps',
-    legalName: 'LearnifyOps Private Limited',
-    // PRODUCTION LAUNCH BLOCKER: Confirm official Companies House number & registered address before paid ads launch
+    legalName: 'LearnifyOps Pvt Ltd',
     companyRegistrationNumber: null as string | null,
-    registeredAddress: null as string | null,
+    registeredAddress:
+      'NX-One, Dsd Homes Tower-1, 308, Plot No - 17, Tech Zone IV, Amrapali Dream Valley, Greater Noida, Uttar Pradesh 201318' as string | null,
     mainWebsiteUrl: 'https://learnifyops.com/',
-    subdomainUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://dba.learnifyops.com',
+    subdomainUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://apply.learnifyops.com',
     tagline:
       'International executive education advisory, DBA pathway comparison, and admissions onboarding support for experienced professionals.',
     awardingDisclosure:
@@ -52,12 +52,11 @@ export const SITE_CONFIG = {
     phoneHref: 'tel:+447447177848',
     whatsappNumberRaw: '447447177848',
     whatsappPrefillMessage:
-      'Hello LearnifyOps, I am interested in exploring your Doctor of Business Administration pathways. I would like to discuss eligibility, fees and suitable university options.',
+      'Hello LearnifyOps, I am interested in exploring your Doctor of Business Administration pathways. I would like to discuss eligibility and suitable university options.',
     email: 'info@learnifyops.com',
     emailHref: 'mailto:info@learnifyops.com',
-    // PRODUCTION LAUNCH BLOCKER: Populate verified official URLs; do not fabricate social handles
-    linkedinUrl: null as string | null,
-    instagramUrl: null as string | null,
+    linkedinUrl: 'https://www.linkedin.com/company/learnifyops-private-limited' as string | null,
+    instagramUrl: 'https://www.instagram.com/learnifyops/' as string | null,
   },
 
   legal: {
@@ -176,7 +175,7 @@ export const SITE_CONFIG = {
         'Designed to accommodate full-time leadership schedules',
       ],
       recognitionNote:
-        'Programme structure, awarding arrangements, duration, tuition, and institutional recognition are reviewed in detail for your jurisdiction during your profile assessment.',
+        'Programme structure, awarding arrangements, duration, and institutional recognition are reviewed in detail for your jurisdiction during your profile assessment.',
     },
     {
       id: 'birchwood-university',
@@ -193,7 +192,7 @@ export const SITE_CONFIG = {
         'Flexible pacing for multi-market executives and entrepreneurs',
       ],
       recognitionNote:
-        'Programme structure, awarding arrangements, duration, tuition, and institutional recognition vary by pathway and are confirmed prior to application.',
+        'Programme structure, awarding arrangements, duration, and institutional recognition vary by pathway and are confirmed prior to application.',
     },
     {
       id: 'florida-coastal-university',
@@ -210,7 +209,7 @@ export const SITE_CONFIG = {
         'Suitable for international managers and corporate directors',
       ],
       recognitionNote:
-        'Institutional structure, recognition considerations, fees, and entry requirements are verified individually during admissions consultation.',
+        'Institutional structure, recognition considerations, and entry requirements are verified individually during admissions consultation.',
     },
     {
       id: 'london-school-of-business-and-science',
@@ -227,7 +226,7 @@ export const SITE_CONFIG = {
         'Guided onboarding and structured academic milestones',
       ],
       recognitionNote:
-        'Awarding arrangements, academic requirements, fees, and recognition vary by programme and must be evaluated for your intended use.',
+        'Awarding arrangements, academic requirements, and recognition vary by programme and must be evaluated for your intended use.',
     },
     {
       id: 'dunster-business-school',
@@ -244,7 +243,7 @@ export const SITE_CONFIG = {
         'Built for mid-to-senior professionals balancing career commitments',
       ],
       recognitionNote:
-        'Exact curriculum structure, awarding details, tuition, and jurisdictional recognition are confirmed transparently before enrolment.',
+        'Exact curriculum structure, awarding details, and jurisdictional recognition are confirmed transparently before enrolment.',
     },
     {
       id: 'emit',
@@ -460,8 +459,8 @@ export const SITE_CONFIG = {
     },
     {
       step: '04',
-      title: 'Review Eligibility, Recognition & Fees',
-      description: 'Examine entry requirements, awarding arrangements, jurisdictional recognition considerations, and total tuition.',
+      title: 'Review Eligibility & Recognition',
+      description: 'Examine entry requirements, awarding arrangements, and jurisdictional recognition considerations.',
     },
     {
       step: '05',
@@ -484,8 +483,8 @@ export const SITE_CONFIG = {
       description: 'Clarify whether your proposed management topic aligns with a specific institution’s supervisory and methodological scope.',
     },
     {
-      title: 'Transparent Fee & Recognition Discussions',
-      description: 'Open conversations about total tuition, instalments, awarding structures, and jurisdiction-specific recognition checks.',
+      title: 'Transparent Pathway & Recognition Discussions',
+      description: 'Open conversations about programme structures, awarding arrangements, and jurisdiction-specific recognition checks.',
     },
     {
       title: 'Built for Working Professionals',
@@ -538,7 +537,7 @@ export const SITE_CONFIG = {
       id: 'which-institutions',
       question: 'Which institutions can I choose from?',
       answer:
-        'LearnifyOps helps you compare six international partner institutions: Kennedy University, Birchwood University, Florida Coastal University, London School of Business and Science, Dunster Business School, and EMIT. Programme structure, research focus, fees, and eligibility differ across each institution.',
+        'LearnifyOps helps you compare six international partner institutions: Kennedy University, Birchwood University, Florida Coastal University, London School of Business and Science, Dunster Business School, and EMIT. Programme structure, research focus, and eligibility differ across each institution.',
     },
     {
       id: 'who-awards',
@@ -551,18 +550,6 @@ export const SITE_CONFIG = {
       question: 'Is the qualification accredited or internationally recognised?',
       answer:
         'Accreditation status, awarding authority, academic recognition, and professional or regulatory acceptance vary significantly by institution and by country or employer. We do not offer blanket recognition assurances. During your consultation, we encourage and assist you in verifying the specific accreditation and recognition standing of your chosen institution for your target jurisdiction and purpose.',
-    },
-    {
-      id: 'total-cost',
-      question: 'What is the total programme cost?',
-      answer:
-        'Total tuition fees depend on the specific partner institution, study duration, and currency. Verified total tuition figures—and any mandatory administrative, supervision, or assessment costs—are shared transparently in a personalised fee breakdown during your admissions consultation.',
-    },
-    {
-      id: 'monthly-instalments',
-      question: 'Are monthly instalments available?',
-      answer:
-        'Flexible instalment plans are available on selected pathways, subject to the payment terms of the chosen institution. During your profile review, we clearly distinguish total tuition from deposit requirements and monthly instalment schedules.',
     },
     {
       id: 'research-process',
