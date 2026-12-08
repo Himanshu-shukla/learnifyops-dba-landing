@@ -1,0 +1,38 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.photograph {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+  filter: saturate(0.55);
+  opacity: 0.82;
+}
+
+.backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    radial-gradient(ellipse at 90% 0%, rgb(245 166 35 / 16%), transparent 55%),
+    linear-gradient(180deg, rgb(14 20 24 / 76%), rgb(14 20 24 / 94%) 72%);
+}
+
+@media (min-width: 1024px) {
+  .backdrop::after {
+    background:
+      radial-gradient(ellipse at 88% 0%, rgb(245 166 35 / 20%), transparent 46%),
+      radial-gradient(ellipse at 100% 100%, rgb(6 82 66 / 28%), transparent 55%),
+      linear-gradient(0deg, rgb(14 20 24 / 84%), transparent 65%),
+      linear-gradient(104deg,
+        rgb(14 20 24 / 97%) 8%,
+        rgb(14 20 24 / 86%) 28%,
+        rgb(14 20 24 / 48%) 58%,
+        rgb(14 20 24 / 24%) 76%,
+        rgb(14 20 24 / 42%) 100%);
+  }
+}

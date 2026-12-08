@@ -6,6 +6,7 @@ import { buildWhatsAppUrl, SITE_CONFIG, type DoctoralProgramme } from '@/config/
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { WhatsAppIcon } from '@/components/Icons';
 import { pushDataLayerEvent } from '@/lib/tracking';
+import styles from './HeroSection.module.css';
 
 interface HeroSectionProps {
   selectedProgramme: DoctoralProgramme | '';
@@ -31,16 +32,14 @@ export function HeroSection({
       id="top"
       className="relative overflow-hidden bg-brand-obsidian text-white lg:grid lg:min-h-[calc(100svh-var(--landing-header-height))] lg:items-center"
     >
-      {/* Background Executive Photography with LearnifyOps Dark Emerald Wash */}
-      <div className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className={styles.backdrop}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={SITE_CONFIG.images.heroExecutive.src}
           alt=""
           fetchPriority="high"
-          className="h-full w-full object-cover object-center opacity-30"
+          className={styles.photograph}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-obsidian/95 via-brand-forest/90 to-brand-teal/75" />
       </div>
 
       <div className="relative mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-4">
