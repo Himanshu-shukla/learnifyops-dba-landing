@@ -193,10 +193,10 @@ export function EnquiryForm({
   return (
     <div
       id="enquiry-form"
-      className="scroll-mt-24 rounded-3xl border border-brand-border bg-white p-6 text-brand-ink shadow-editorial-card sm:p-8"
+      className="scroll-mt-24 rounded-3xl border border-brand-border bg-white p-5 text-brand-ink shadow-editorial-card sm:px-6"
     >
-      <div className="border-b border-brand-border pb-4">
-        <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-brand-obsidian">
+      <div className="border-b border-brand-border pb-3">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-brand-obsidian">
           {SITE_CONFIG.hero.formHeading}
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-brand-muted">
@@ -229,7 +229,7 @@ export function EnquiryForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="mt-4 grid gap-3 lg:gap-2.5">
         {/* Honeypot anti-spam trap */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor={`${formId}-hp`}>Website</label>
@@ -263,7 +263,7 @@ export function EnquiryForm({
             placeholder="e.g. Dr. / Mr. / Ms. Full Name"
             aria-invalid={Boolean(fieldErrors.full_name)}
             aria-describedby={fieldErrors.full_name ? `${formId}-name-err` : undefined}
-            className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-3 text-sm text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal ${
+            className={`mt-1 min-h-11 w-full rounded-xl border bg-white px-3.5 py-2.5 text-base text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal sm:text-sm ${
               fieldErrors.full_name ? 'border-red-400' : 'border-brand-border hover:border-brand-teal/50'
             }`}
           />
@@ -295,7 +295,7 @@ export function EnquiryForm({
             placeholder="name@company.com"
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? `${formId}-email-err` : undefined}
-            className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-3 text-sm text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal ${
+            className={`mt-1 min-h-11 w-full rounded-xl border bg-white px-3.5 py-2.5 text-base text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal sm:text-sm ${
               fieldErrors.email ? 'border-red-400' : 'border-brand-border hover:border-brand-teal/50'
             }`}
           />
@@ -311,13 +311,13 @@ export function EnquiryForm({
           <label htmlFor={`${formId}-phone`} className="block text-xs font-semibold uppercase tracking-wide text-brand-ink">
             Phone / WhatsApp Number <span className="text-red-600">*</span>
           </label>
-          <div className="mt-1.5 flex gap-2">
+          <div className="mt-1 flex gap-2">
             <select
               aria-label="Country dialling code"
               value={countryCode}
               onFocus={handleFirstInteraction}
               onChange={(e) => setCountryCode(e.target.value)}
-              className="w-[126px] shrink-0 rounded-xl border border-brand-border bg-brand-mist/60 px-2.5 py-3 text-xs font-medium text-brand-obsidian transition focus:outline-none focus:ring-2 focus:ring-brand-teal"
+              className="min-h-11 w-28 shrink-0 rounded-xl border border-brand-border bg-brand-mist/60 px-2.5 py-2.5 text-base font-medium text-brand-obsidian transition focus:outline-none focus:ring-2 focus:ring-brand-teal sm:w-[126px] sm:text-sm"
             >
               {COUNTRY_CODES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -341,7 +341,7 @@ export function EnquiryForm({
               placeholder="7447 177848"
               aria-invalid={Boolean(fieldErrors.phone_number)}
               aria-describedby={fieldErrors.phone_number ? `${formId}-phone-err` : undefined}
-              className={`min-w-0 flex-1 rounded-xl border bg-white px-3.5 py-3 text-sm text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal ${
+              className={`min-h-11 min-w-0 flex-1 rounded-xl border bg-white px-3.5 py-2.5 text-base text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal sm:text-sm ${
                 fieldErrors.phone_number ? 'border-red-400' : 'border-brand-border hover:border-brand-teal/50'
               }`}
             />
@@ -370,7 +370,7 @@ export function EnquiryForm({
             aria-describedby={fieldErrors.programme_interest && !selectedProgramme ? `${formId}-programme-err` : undefined}
             onFocus={handleFirstInteraction}
             onChange={(e) => onProgrammeChange(e.target.value as DoctoralProgramme)}
-            className="mt-1.5 w-full rounded-xl border border-brand-border bg-white px-3.5 py-3 text-sm text-brand-obsidian transition hover:border-brand-teal/50 focus:outline-none focus:ring-2 focus:ring-brand-teal"
+            className="mt-1 min-h-11 w-full rounded-xl border border-brand-border bg-white px-3.5 py-2.5 text-base text-brand-obsidian transition hover:border-brand-teal/50 focus:outline-none focus:ring-2 focus:ring-brand-teal sm:text-sm"
           >
             <option value="" disabled>Select an option</option>
             {SITE_CONFIG.doctoralPathways.map((pathway) => (
@@ -387,8 +387,8 @@ export function EnquiryForm({
         </div>
 
         {/* Privacy Acknowledgement (Required) */}
-        <div className="space-y-2.5 pt-1">
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-brand-muted">
+        <div className="space-y-2">
+          <label className="flex cursor-pointer items-start gap-2.5 text-xs/4 text-brand-muted">
             <input
               type="checkbox"
               checked={privacyAccepted}
@@ -398,7 +398,7 @@ export function EnquiryForm({
                   setFieldErrors((p) => ({ ...p, privacy_acknowledged: '' }));
                 }
               }}
-              className="mt-0.5 h-4 w-4 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
             />
             <span>
               I acknowledge that LearnifyOps will process my details to respond to my enquiry in accordance with the{' '}
@@ -416,12 +416,12 @@ export function EnquiryForm({
           )}
 
           {/* Optional Marketing Consent (Unchecked by default) */}
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-brand-muted">
+          <label className="flex cursor-pointer items-start gap-2.5 text-xs/4 text-brand-muted">
             <input
               type="checkbox"
               checked={marketingOptIn}
               onChange={(e) => setMarketingOptIn(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
             />
             <span>
               Keep me informed about doctoral programmes, honorary recognition and education briefings (optional).
@@ -432,7 +432,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-amber px-6 py-3.5 text-sm font-bold text-brand-obsidian shadow-sm transition hover:bg-brand-amber-hover disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-amber px-4 py-3 text-sm font-bold text-brand-obsidian shadow-sm transition hover:bg-brand-amber-hover disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
         >
           {isSubmitting ? (
             <>
@@ -448,7 +448,7 @@ export function EnquiryForm({
         </button>
 
         <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-brand-muted">
-          <Lock className="h-3.5 w-3.5 text-brand-teal" aria-hidden="true" />
+          <Lock className="h-3.5 w-3.5 shrink-0 text-brand-teal" aria-hidden="true" />
           <span>Confidential assessment. No obligation and no account required.</span>
         </p>
       </form>

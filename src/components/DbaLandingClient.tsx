@@ -49,7 +49,7 @@ export function DbaLandingClient() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-brand-ink">
+    <div className="min-h-screen bg-white text-brand-ink [--landing-header-height:4rem] sm:[--landing-header-height:4.5rem]">
       <Header onScrollToForm={scrollToForm} />
 
       <main>
