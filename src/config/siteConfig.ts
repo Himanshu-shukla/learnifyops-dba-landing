@@ -104,11 +104,11 @@ export const SITE_CONFIG = {
   },
 
   hero: {
-    headline: 'Explore DBA, PhD &',
-    headlineAccent: 'Honorary Doctorate',
-    headlineEnd: 'Pathways',
+    headline: 'Turn Your Experience into a',
+    headlineAccent: 'Global Doctorate',
+    headlineEnd: '',
     supportingText:
-      'LearnifyOps helps professionals and aspiring scholars understand eligibility, discover the right doctoral pathway, get admissions support, and take clear, confident next steps.',
+      'Earn a respected PhD or DBA without pausing your career with personal guidance from admission to defense.',
     primaryCta: 'Request a Free Profile Review',
     secondaryCta: 'Speak to an Adviser',
     formHeading: 'Tell us about your goals',
