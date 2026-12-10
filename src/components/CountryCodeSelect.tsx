@@ -21,6 +21,7 @@ function CountryFlags({ flags }: { flags: readonly string[] }) {
           alt=""
           width={20}
           height={14}
+          loading="eager"
           unoptimized
           className="h-auto w-5 rounded-sm ring-1 ring-black/10"
         />
