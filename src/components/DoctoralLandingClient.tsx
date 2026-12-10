@@ -48,10 +48,10 @@ export function DoctoralLandingClient() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-brand-ink [--landing-header-height:4rem] sm:[--landing-header-height:4.5rem]">
+    <div className="min-h-screen bg-white text-brand-ink [--landing-header-height:57px] lg:[--landing-header-height:4.5rem]">
       <Header onScrollToForm={scrollToForm} />
 
-      <main>
+      <main className="[&_section[id]]:scroll-mt-[var(--landing-header-height)]">
         <HeroSection
           selectedProgramme={selectedProgramme}
           selectedInstitution={selectedInstitution}

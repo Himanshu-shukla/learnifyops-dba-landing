@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowDown, ArrowRight, ChartNoAxesColumnIncreasing, GraduationCap } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG, type DoctoralProgramme } from '@/config/siteConfig';
+import { ConsentBanner } from '@/components/ConsentManager';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { WhatsAppIcon } from '@/components/Icons';
 import { pushDataLayerEvent } from '@/lib/tracking';
@@ -25,60 +26,54 @@ export function HeroSection({
   onScrollToForm,
   qaSimulateError,
 }: HeroSectionProps) {
-  const whatsappUrl = buildWhatsAppUrl();
+  const { hero, images } = SITE_CONFIG;
 
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden bg-brand-obsidian text-white lg:grid lg:min-h-[calc(100svh-var(--landing-header-height))] lg:items-center"
-    >
-      <div aria-hidden="true" className={styles.backdrop}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={SITE_CONFIG.images.heroExecutive.src}
-          alt=""
-          fetchPriority="high"
-          className={styles.photograph}
-        />
-      </div>
+    <section id="top" aria-labelledby="hero-title" className={styles.hero}>
+      <div className={styles.layout}>
+        <div className={styles.story}>
+          <div className={styles.visual}>
+            <div className={styles.photo}>
+              <Image
+                src={images.heroPortrait.src}
+                alt={images.heroPortrait.alt}
+                fill
+                priority
+                unoptimized
+                className={styles.image}
+              />
+            </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-4">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-10 xl:gap-12">
-          <div className="flex flex-col gap-5 lg:justify-between lg:gap-6 lg:pb-12 lg:pt-5">
-            <h1 className="text-balance font-display text-3xl/[1.12] font-bold tracking-tight text-white sm:text-4xl/[1.12] lg:text-[clamp(2.5rem,3.4vw,3rem)]/[1.12]">
-              {SITE_CONFIG.hero.headline}
+            <a href="#admissions" className={`${styles.topic} ${styles.admissions}`}>
+              <GraduationCap aria-hidden="true" />
+              <span>Admissions<br />Guidance</span>
+            </a>
+            <a href="#programme-overview" className={`${styles.topic} ${styles.research}`}>
+              <ChartNoAxesColumnIncreasing aria-hidden="true" />
+              <span>Research<br />Pathways</span>
+            </a>
+          </div>
+
+          <div className={styles.content}>
+            <h1 id="hero-title" className={styles.title}>
+              <span>{hero.headline}</span>{' '}
+              <span className={styles.accent}>{hero.headlineAccent}</span>{' '}
+              <span>{hero.headlineEnd}</span>
             </h1>
+            <p className={styles.description}>{hero.supportingText}</p>
 
-            <p className="max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg/relaxed">
-              {SITE_CONFIG.hero.supportingText}
-            </p>
-
-            {/* Key Programme Advantages */}
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              {SITE_CONFIG.hero.advantages.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-white/90">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-amber"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Primary & Secondary Hero CTAs */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className={styles.actions}>
               <button
                 type="button"
                 onClick={() => onScrollToForm('hero_primary_cta')}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-amber px-6 py-3 text-sm font-bold text-brand-obsidian shadow-sm transition hover:bg-brand-amber-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber focus-visible:ring-offset-2 focus-visible:ring-offset-brand-obsidian"
+                className={styles.primary}
               >
-                <span>{SITE_CONFIG.hero.primaryCta}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {hero.primaryCta}
+                <ArrowRight aria-hidden="true" />
               </button>
 
               <a
-                href={whatsappUrl}
+                href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() =>
@@ -88,14 +83,22 @@ export function HeroSection({
                     { requireAnalyticsConsent: true }
                   )
                 }
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className={styles.secondary}
               >
-                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                <span>{SITE_CONFIG.hero.secondaryCta}</span>
+                <WhatsAppIcon className="h-5 w-5 shrink-0 text-[#54dc6d]" />
+                {hero.secondaryCta}
+              </a>
+
+              <a href="#programme-overview" aria-label="Explore doctoral pathways" className={styles.scroll}>
+                <ArrowDown aria-hidden="true" />
               </a>
             </div>
           </div>
+        </div>
 
+        <ConsentBanner inline className={styles.notice} />
+
+        <div className={styles.form}>
           <EnquiryForm
             selectedProgramme={selectedProgramme}
             selectedInstitution={selectedInstitution}

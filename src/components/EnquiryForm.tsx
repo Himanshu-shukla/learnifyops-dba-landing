@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Lock } from 'lucide-react';
 import { SITE_CONFIG, type DoctoralProgramme } from '@/config/siteConfig';
-import { COUNTRY_CODES, enquirySchema } from '@/lib/validation';
+import { enquirySchema, type CountryCode } from '@/lib/validation';
 import {
   getCapturedAttribution,
   pushDataLayerEvent,
   saveConversionReceipt,
 } from '@/lib/tracking';
 import { useConsent } from '@/components/ConsentManager';
+import { CountryCodeSelect } from '@/components/CountryCodeSelect';
 
 interface EnquiryFormProps {
   selectedProgramme: DoctoralProgramme | '';
@@ -34,7 +35,7 @@ export function EnquiryForm({
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [countryCode, setCountryCode] = useState<string>('+44');
+  const [countryCode, setCountryCode] = useState<CountryCode>('+44');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
@@ -229,7 +230,7 @@ export function EnquiryForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-4 grid gap-3 lg:gap-2.5">
+      <form onSubmit={handleSubmit} noValidate className="mt-4 grid grid-cols-1 gap-3 lg:gap-2.5">
         {/* Honeypot anti-spam trap */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor={`${formId}-hp`}>Website</label>
@@ -312,19 +313,7 @@ export function EnquiryForm({
             Phone / WhatsApp Number <span className="text-red-600">*</span>
           </label>
           <div className="mt-1 flex gap-2">
-            <select
-              aria-label="Country dialling code"
-              value={countryCode}
-              onFocus={handleFirstInteraction}
-              onChange={(e) => setCountryCode(e.target.value)}
-              className="min-h-11 w-28 shrink-0 rounded-xl border border-brand-border bg-brand-mist/60 px-2.5 py-2.5 text-base font-medium text-brand-obsidian transition focus:outline-none focus:ring-2 focus:ring-brand-teal sm:w-[126px] sm:text-sm"
-            >
-              {COUNTRY_CODES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
+            <CountryCodeSelect value={countryCode} onChange={setCountryCode} onFocus={handleFirstInteraction} />
             <input
               id={`${formId}-phone`}
               name="phone_number"

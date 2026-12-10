@@ -1,40 +1,86 @@
 'use client';
 
-import React from 'react';
-import { Phone, ArrowRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { pushDataLayerEvent } from '@/lib/tracking';
+import styles from './Header.module.css';
 
 interface HeaderProps {
   onScrollToForm: (source: string) => void;
 }
 
 export function Header({ onScrollToForm }: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
   return (
-    <header className="sticky top-0 z-40 h-[var(--landing-header-height)] border-b border-brand-border/90 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header
+      className="sticky top-0 z-40 h-[var(--landing-header-height)] border-b border-[#111a2d]/10 bg-[#fdfdfd]"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <div className="relative mx-auto flex h-full max-w-[1328px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
           aria-label="LearnifyOps Doctoral Enquiries Home"
-          className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+          onClick={() => setMenuOpen(false)}
+          className={`${styles.brand} inline-flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/learnify-logo.webp"
-            alt="LearnifyOps"
-            width={52}
-            height={52}
-            className="block h-[44px] w-auto rounded-lg object-contain sm:h-[52px]"
-          />
+          <span aria-hidden="true" className={styles.mark} />
+          <span aria-hidden="true" className={styles.wordmark} />
         </a>
 
-        <div className="flex items-center gap-3 sm:gap-5">
+        <button
+          ref={menuButton}
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          aria-controls="landing-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="grid h-11 w-11 place-items-center rounded-lg text-[#121c30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal lg:hidden"
+        >
+          {menuOpen ? <X size={32} aria-hidden="true" /> : <Menu size={36} strokeWidth={1.8} aria-hidden="true" />}
+        </button>
+
+        <nav
+          id="landing-navigation"
+          aria-label="Landing page"
+          hidden={!menuOpen}
+          className="absolute right-4 top-full w-64 max-w-[calc(100%-2rem)] rounded-b-xl border border-brand-border bg-white p-2 text-sm font-semibold text-[#121c30] shadow-lg lg:hidden"
+        >
+          <a href="#programme-overview" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-brand-mist">
+            Doctoral Pathways
+          </a>
+          <a href="#admissions" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-brand-mist">
+            Admissions Guidance
+          </a>
+          <a href="#faq" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-brand-mist">
+            FAQs
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onScrollToForm('header_cta');
+            }}
+            className="mt-1 w-full rounded-lg bg-brand-amber px-3 py-2.5 text-left text-brand-obsidian hover:bg-brand-amber-hover"
+          >
+            {SITE_CONFIG.hero.primaryCta}
+          </button>
+        </nav>
+
+        <div className="hidden items-center gap-5 lg:flex">
           <a
             href={SITE_CONFIG.contact.phoneHref}
             onClick={() =>
               pushDataLayerEvent('phone_click', { placement: 'header' }, { requireAnalyticsConsent: true })
             }
-            className="hidden items-center gap-2 text-sm font-medium text-brand-ink transition hover:text-brand-teal md:inline-flex"
+            className="inline-flex items-center gap-2 text-sm font-medium text-brand-ink transition hover:text-brand-teal"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-mint text-brand-teal">
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -47,8 +93,7 @@ export function Header({ onScrollToForm }: HeaderProps) {
             onClick={() => onScrollToForm('header_cta')}
             className="inline-flex items-center gap-2 rounded-xl bg-brand-amber px-4 py-2.5 text-xs font-bold text-brand-obsidian shadow-sm transition hover:bg-brand-amber-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 sm:px-5 sm:text-sm"
           >
-            <span className="hidden sm:inline">{SITE_CONFIG.hero.primaryCta}</span>
-            <span className="sm:hidden">Free Review</span>
+            <span>{SITE_CONFIG.hero.primaryCta}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>

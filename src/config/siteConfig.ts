@@ -104,19 +104,17 @@ export const SITE_CONFIG = {
   },
 
   hero: {
-    headline: 'Explore DBA, PhD and Honorary Doctorate Options',
+    headline: 'Explore DBA, PhD &',
+    headlineAccent: 'Honorary Doctorate',
+    headlineEnd: 'Pathways',
     supportingText:
-      'Pursue applied business research through a DBA, investigate an original research question through a PhD, or enquire about honorary recognition for distinguished contributions. A LearnifyOps adviser can help you understand the criteria and next steps.',
+      'LearnifyOps helps professionals and aspiring scholars understand eligibility, discover the right doctoral pathway, get admissions support, and take clear, confident next steps.',
     primaryCta: 'Request a Free Profile Review',
     secondaryCta: 'Speak to an Adviser',
-    formHeading: 'Enquire About a Pathway',
+    formHeading: 'Tell us about your goals',
     formSubheading:
-      'Choose the option you’d like to discuss with an adviser.',
+      'Share a little about your background to start your free profile review. You can also ask us about a PhD or honorary recognition.',
     formSubmitLabel: 'Request My Free Profile Review',
-    advantages: [
-      'Complimentary one-to-one profile review',
-      'Guidance on institution-specific criteria',
-    ],
   },
 
   doctoralPathways: [
@@ -186,6 +184,10 @@ export const SITE_CONFIG = {
   ] as const,
 
   images: {
+    heroPortrait: {
+      src: '/assets/dba-commencement.webp',
+      alt: 'A smiling graduate wearing a black cap and gown at a commencement ceremony',
+    },
     heroExecutive: {
       src: 'https://learnifyops.com/assets/dba-program-hero-v2.webp',
       alt: 'Senior business executives engaged in doctoral-level strategic discussion',

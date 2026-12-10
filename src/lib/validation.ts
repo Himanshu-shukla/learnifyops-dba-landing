@@ -2,18 +2,20 @@ import { z } from 'zod';
 import { DOCTORAL_PROGRAMMES } from '@/config/siteConfig';
 
 export const COUNTRY_CODES = [
-  { code: '+44', label: 'UK (+44)' },
-  { code: '+91', label: 'India (+91)' },
-  { code: '+1', label: 'US / Canada (+1)' },
-  { code: '+971', label: 'UAE (+971)' },
-  { code: '+65', label: 'Singapore (+65)' },
-  { code: '+61', label: 'Australia (+61)' },
-  { code: '+49', label: 'Germany (+49)' },
-  { code: '+353', label: 'Ireland (+353)' },
-  { code: '+966', label: 'Saudi Arabia (+966)' },
-  { code: '+27', label: 'South Africa (+27)' },
-  { code: '+234', label: 'Nigeria (+234)' },
+  { code: '+44', name: 'UK', flags: ['gb'] },
+  { code: '+91', name: 'India', flags: ['in'] },
+  { code: '+1', name: 'US / Canada', flags: ['us', 'ca'] },
+  { code: '+971', name: 'UAE', flags: ['ae'] },
+  { code: '+65', name: 'Singapore', flags: ['sg'] },
+  { code: '+61', name: 'Australia', flags: ['au'] },
+  { code: '+49', name: 'Germany', flags: ['de'] },
+  { code: '+353', name: 'Ireland', flags: ['ie'] },
+  { code: '+966', name: 'Saudi Arabia', flags: ['sa'] },
+  { code: '+27', name: 'South Africa', flags: ['za'] },
+  { code: '+234', name: 'Nigeria', flags: ['ng'] },
 ] as const;
+
+export type CountryCode = (typeof COUNTRY_CODES)[number]['code'];
 
 export const enquirySchema = z.object({
   full_name: z

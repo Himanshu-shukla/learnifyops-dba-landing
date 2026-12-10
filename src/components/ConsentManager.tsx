@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Shield, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import {
@@ -29,7 +30,63 @@ export function useConsent() {
   return ctx;
 }
 
+export function ConsentBanner({ inline = false, className = '' }: { inline?: boolean; className?: string }) {
+  const { isBannerVisible, openPreferences, rejectNonEssential, acceptAll } = useConsent();
+  if (!isBannerVisible) return null;
+
+  return (
+    <div
+      role={inline ? 'region' : 'dialog'}
+      aria-label="Cookie and privacy preferences"
+      className={inline ? `border-y border-brand-border bg-white ${className}` : 'fixed inset-x-0 bottom-0 z-50 border-t border-brand-border bg-white/95 shadow-2xl backdrop-blur-md'}
+    >
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="flex max-w-3xl items-start gap-3">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-mint text-brand-teal">
+            <Shield className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <p className="text-sm leading-relaxed text-brand-muted">
+            We use essential cookies to keep this enquiry experience reliable and optional analytics and
+            advertising cookies to measure campaign performance. Read our{' '}
+            <Link
+              href={SITE_CONFIG.legal.privacyPolicyUrl}
+              className="font-medium text-brand-teal underline underline-offset-2 hover:text-brand-teal-deep"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={openPreferences}
+            className="rounded-lg border border-brand-border bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+          >
+            Manage Preferences
+          </button>
+          <button
+            type="button"
+            onClick={rejectNonEssential}
+            className="rounded-lg border border-brand-border bg-brand-mist px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-border/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+          >
+            Essential Only
+          </button>
+          <button
+            type="button"
+            onClick={acceptAll}
+            className="rounded-lg bg-brand-teal px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          >
+            Accept All
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ConsentProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [consent, setConsent] = useState<ConsentState>({
     necessary: true,
     analytics: false,
@@ -91,56 +148,7 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
     >
       {children}
 
-      {/* Accessible Bottom Consent Banner */}
-      {isBannerVisible && (
-        <div
-          role="dialog"
-          aria-label="Cookie and privacy preferences"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-brand-border bg-white/95 backdrop-blur-md shadow-2xl"
-        >
-          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-            <div className="flex items-start gap-3 max-w-3xl">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-mint text-brand-teal">
-                <Shield className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <p className="text-sm leading-relaxed text-brand-muted">
-                We use essential cookies to keep this enquiry experience reliable and optional analytics and
-                advertising cookies to measure campaign performance. Read our{' '}
-                <Link
-                  href={SITE_CONFIG.legal.privacyPolicyUrl}
-                  className="font-medium text-brand-teal underline underline-offset-2 hover:text-brand-teal-deep"
-                >
-                  Privacy Policy
-                </Link>
-                .
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setModalOpen(true)}
-                className="rounded-lg border border-brand-border bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
-              >
-                Manage Preferences
-              </button>
-              <button
-                type="button"
-                onClick={() => applyConsent(false, false)}
-                className="rounded-lg border border-brand-border bg-brand-mist px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-border/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
-              >
-                Essential Only
-              </button>
-              <button
-                type="button"
-                onClick={() => applyConsent(true, true)}
-                className="rounded-lg bg-brand-teal px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
-              >
-                Accept All
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {pathname !== '/' && <ConsentBanner />}
 
       {/* Cookie Preferences Modal */}
       {modalOpen && (
