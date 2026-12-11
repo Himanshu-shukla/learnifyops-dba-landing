@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { InstagramIcon, LinkedInIcon } from '@/components/Icons';
 import { LearnifyOpsLogo } from '@/components/LearnifyOpsLogo';
@@ -41,6 +41,13 @@ export function Footer() {
             <p className="mt-4 text-xs leading-relaxed text-white/70">
               {SITE_CONFIG.brand.tagline}
             </p>
+            <a
+              href={SITE_CONFIG.brand.mainWebsiteUrl}
+              className="mt-3 inline-flex items-center gap-1 rounded text-sm font-medium text-white underline underline-offset-4 transition hover:text-brand-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+            >
+              Visit learnifyops.com
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
           {/* Column 2: Corporate Entity */}

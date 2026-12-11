@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ArrowRight, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { LearnifyOpsLogo } from '@/components/LearnifyOpsLogo';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { pushDataLayerEvent } from '@/lib/tracking';
@@ -61,6 +61,13 @@ export function Header({ onScrollToForm }: HeaderProps) {
           <a href="#faq" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-brand-mist">
             FAQs
           </a>
+          <a
+            href={SITE_CONFIG.brand.mainWebsiteUrl}
+            className="flex items-center gap-1.5 rounded-lg px-3 py-2.5 hover:bg-brand-mist"
+          >
+            Visit LearnifyOps
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
           <button
             type="button"
             onClick={() => {
@@ -74,6 +81,13 @@ export function Header({ onScrollToForm }: HeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
+          <a
+            href={SITE_CONFIG.brand.mainWebsiteUrl}
+            className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-brand-ink transition hover:text-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          >
+            Visit LearnifyOps
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
           <a
             href={SITE_CONFIG.contact.phoneHref}
             onClick={() =>
