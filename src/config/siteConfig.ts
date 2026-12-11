@@ -112,8 +112,7 @@ export const SITE_CONFIG = {
     primaryCta: 'Request a Free Profile Review',
     secondaryCta: 'Speak to an Adviser',
     formHeading: 'Tell us about your goals',
-    formSubheading:
-      'Share a little about your background to start your free profile review. You can also ask us about a PhD or honorary recognition.',
+    formSubheading: 'Explore DBA, PhD or honorary pathways.',
     formSubmitLabel: 'Request My Free Profile Review',
   },
 

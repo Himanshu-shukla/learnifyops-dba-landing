@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.brand.subdomainUrl),
   title: SITE_CONFIG.seo.title,
   description: SITE_CONFIG.seo.description,
+  icons: [{ url: '/assets/learnifyops-graph-icon.webp', sizes: '32x32', type: 'image/webp' }],
   alternates: {
     canonical: SITE_CONFIG.brand.subdomainUrl,
   },

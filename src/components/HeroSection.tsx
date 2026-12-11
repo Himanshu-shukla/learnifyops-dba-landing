@@ -46,11 +46,11 @@ export function HeroSection({
 
             <a href="#admissions" className={`${styles.topic} ${styles.admissions}`}>
               <GraduationCap aria-hidden="true" />
-              <span>Admissions<br />Guidance</span>
+              <span>Admissions<br /> Guidance</span>
             </a>
             <a href="#programme-overview" className={`${styles.topic} ${styles.research}`}>
               <ChartNoAxesColumnIncreasing aria-hidden="true" />
-              <span>Research<br />Pathways</span>
+              <span>Research<br /> Pathways</span>
             </a>
           </div>
 

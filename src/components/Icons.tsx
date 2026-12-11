@@ -1,40 +1,5 @@
 import React from 'react';
 
-export function LearnifyOpsLogo({
-  theme = 'dark',
-  className = '',
-}: {
-  theme?: 'dark' | 'light';
-  className?: string;
-}) {
-  const textColor = theme === 'light' ? 'text-white' : 'text-brand-obsidian';
-  const subColor = theme === 'light' ? 'text-white/70' : 'text-brand-muted';
-  return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <span
-        className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-teal text-white shadow-sm ring-1 ring-white/15"
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 28 28" className="h-5 w-5" fill="none">
-          <path
-            d="M6 7.5h4.2v12.2h8.8V23H6V7.5Z"
-            fill="currentColor"
-          />
-          <circle cx="19.5" cy="9.5" r="3.2" fill="#F5A623" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className={`font-display text-lg font-bold tracking-tight ${textColor}`}>
-          Learnify<span className="text-brand-amber">Ops</span>
-        </span>
-        <span className={`text-[10px] font-semibold uppercase tracking-[0.14em] mt-0.5 ${subColor}`}>
-          Doctoral Enquiries
-        </span>
-      </span>
-    </span>
-  );
-}
-
 export function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">

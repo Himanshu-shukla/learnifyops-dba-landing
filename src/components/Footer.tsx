@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Mail, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { InstagramIcon, LinkedInIcon } from '@/components/Icons';
+import { LearnifyOpsLogo } from '@/components/LearnifyOpsLogo';
 import { useConsent } from '@/components/ConsentManager';
 import { pushDataLayerEvent } from '@/lib/tracking';
 
@@ -35,14 +36,7 @@ export function Footer() {
               aria-label="LearnifyOps Doctoral Enquiries Home"
               className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/learnify-logo.webp"
-                alt="LearnifyOps"
-                width={56}
-                height={56}
-                className="block h-12 w-auto rounded-lg object-contain ring-1 ring-white/15 sm:h-14"
-              />
+              <LearnifyOpsLogo className="h-11" />
             </a>
             <p className="mt-4 text-xs leading-relaxed text-white/70">
               {SITE_CONFIG.brand.tagline}

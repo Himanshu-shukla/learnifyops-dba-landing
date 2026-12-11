@@ -16,6 +16,7 @@ import {
 } from '@/config/siteConfig';
 
 import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from '@/components/Icons';
+import { LearnifyOpsLogo } from '@/components/LearnifyOpsLogo';
 import { useConsent } from '@/components/ConsentManager';
 
 import {
@@ -109,14 +110,7 @@ export function ThankYouClient() {
             aria-label="LearnifyOps Home"
             className="inline-flex items-center gap-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/learnify-logo.webp"
-              alt="LearnifyOps"
-              width={56}
-              height={56}
-              className="h-12 w-auto object-contain sm:h-14"
-            />
+            <LearnifyOpsLogo className="h-9 shrink-0 sm:h-11" />
 
             <div className="hidden border-l border-brand-border pl-4 md:block">
 

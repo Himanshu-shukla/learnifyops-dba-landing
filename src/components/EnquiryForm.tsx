@@ -194,13 +194,13 @@ export function EnquiryForm({
   return (
     <div
       id="enquiry-form"
-      className="scroll-mt-24 rounded-3xl border border-brand-border bg-white p-5 text-brand-ink shadow-editorial-card sm:px-6"
+      className="scroll-mt-24 rounded-3xl border border-brand-border bg-white p-5 text-brand-ink shadow-editorial-card sm:px-6 lg:p-4 lg:[@media(max-height:680px)]:py-3"
     >
-      <div className="border-b border-brand-border pb-3">
+      <div className="border-b border-brand-border pb-3 lg:pb-2">
         <h2 className="font-display text-2xl font-bold tracking-tight text-brand-obsidian">
           {SITE_CONFIG.hero.formHeading}
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-brand-muted">
+        <p className="mt-1.5 text-sm leading-relaxed text-brand-muted lg:mt-1 lg:leading-snug">
           {SITE_CONFIG.hero.formSubheading}
         </p>
       </div>
@@ -230,7 +230,11 @@ export function EnquiryForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-4 grid grid-cols-1 gap-3 lg:gap-2.5">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="mt-4 grid grid-cols-1 gap-3 lg:mt-2.5 lg:gap-2 lg:[@media(max-height:680px)]:grid-cols-2"
+      >
         {/* Honeypot anti-spam trap */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor={`${formId}-hp`}>Website</label>
@@ -261,7 +265,7 @@ export function EnquiryForm({
               setFullName(e.target.value);
               if (fieldErrors.full_name) setFieldErrors((p) => ({ ...p, full_name: '' }));
             }}
-            placeholder="e.g. Dr. / Mr. / Ms. Full Name"
+            placeholder="Your full name"
             aria-invalid={Boolean(fieldErrors.full_name)}
             aria-describedby={fieldErrors.full_name ? `${formId}-name-err` : undefined}
             className={`mt-1 min-h-11 w-full rounded-xl border bg-white px-3.5 py-2.5 text-base text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal sm:text-sm ${
@@ -293,7 +297,7 @@ export function EnquiryForm({
               setEmail(e.target.value);
               if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
             }}
-            placeholder="name@company.com"
+            placeholder="you@example.com"
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? `${formId}-email-err` : undefined}
             className={`mt-1 min-h-11 w-full rounded-xl border bg-white px-3.5 py-2.5 text-base text-brand-obsidian placeholder:text-brand-muted/60 transition focus:outline-none focus:ring-2 focus:ring-brand-teal sm:text-sm ${
@@ -308,7 +312,7 @@ export function EnquiryForm({
         </div>
 
         {/* 3. Phone / WhatsApp Number with Country Code */}
-        <div>
+        <div className="col-span-full">
           <label htmlFor={`${formId}-phone`} className="block text-xs font-semibold uppercase tracking-wide text-brand-ink">
             Phone / WhatsApp Number <span className="text-red-600">*</span>
           </label>
@@ -343,7 +347,7 @@ export function EnquiryForm({
         </div>
 
         {/* 4. Programme Interest */}
-        <div>
+        <div className="col-span-full">
           <label
             htmlFor={`${formId}-programme`}
             className="block text-xs font-semibold uppercase tracking-wide text-brand-ink"
@@ -376,7 +380,7 @@ export function EnquiryForm({
         </div>
 
         {/* Privacy Acknowledgement (Required) */}
-        <div className="space-y-2">
+        <div className="col-span-full space-y-2 lg:space-y-1">
           <label className="flex cursor-pointer items-start gap-2.5 text-xs/4 text-brand-muted">
             <input
               type="checkbox"
@@ -390,7 +394,7 @@ export function EnquiryForm({
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
             />
             <span>
-              I acknowledge that LearnifyOps will process my details to respond to my enquiry in accordance with the{' '}
+              I acknowledge LearnifyOps uses my details to respond in line with its{' '}
               <Link
                 href={SITE_CONFIG.legal.privacyPolicyUrl}
                 className="font-semibold text-brand-teal underline underline-offset-2 hover:text-brand-teal-deep"
@@ -413,7 +417,7 @@ export function EnquiryForm({
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-brand-border text-brand-teal focus:ring-brand-teal"
             />
             <span>
-              Keep me informed about doctoral programmes, honorary recognition and education briefings (optional).
+              Send me doctoral and honorary updates (optional).
             </span>
           </label>
         </div>
@@ -421,7 +425,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-amber px-4 py-3 text-sm font-bold text-brand-obsidian shadow-sm transition hover:bg-brand-amber-hover disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+          className="col-span-full inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-amber px-4 py-3 text-sm font-bold text-brand-obsidian shadow-sm transition hover:bg-brand-amber-hover disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 lg:min-h-11 lg:py-2.5"
         >
           {isSubmitting ? (
             <>
@@ -436,9 +440,9 @@ export function EnquiryForm({
           )}
         </button>
 
-        <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-brand-muted">
+        <p className="col-span-full flex items-center justify-center gap-1.5 text-center text-[11px] text-brand-muted">
           <Lock className="h-3.5 w-3.5 shrink-0 text-brand-teal" aria-hidden="true" />
-          <span>Confidential assessment. No obligation and no account required.</span>
+          <span>Confidential. No obligation or account required.</span>
         </p>
       </form>
     </div>

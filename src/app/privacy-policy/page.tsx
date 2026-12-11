@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
-import { LearnifyOpsLogo } from '@/components/Icons';
+import { LearnifyOpsLogo } from '@/components/LearnifyOpsLogo';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy & GDPR Notice | LearnifyOps',
@@ -14,8 +14,8 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-brand-mist text-brand-ink">
       <header className="border-b border-brand-border bg-white">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link href="/">
-            <LearnifyOpsLogo theme="dark" />
+          <Link href="/" className="shrink-0">
+            <LearnifyOpsLogo className="h-9 sm:h-11" />
           </Link>
           <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal hover:underline">
             <ArrowLeft className="h-3.5 w-3.5" />

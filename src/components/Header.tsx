@@ -2,9 +2,9 @@
 
 import { useRef, useState } from 'react';
 import { ArrowRight, Menu, Phone, X } from 'lucide-react';
+import { LearnifyOpsLogo } from '@/components/LearnifyOpsLogo';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { pushDataLayerEvent } from '@/lib/tracking';
-import styles from './Header.module.css';
 
 interface HeaderProps {
   onScrollToForm: (source: string) => void;
@@ -16,7 +16,7 @@ export function Header({ onScrollToForm }: HeaderProps) {
 
   return (
     <header
-      className="sticky top-0 z-40 h-[var(--landing-header-height)] border-b border-[#111a2d]/10 bg-[#fdfdfd]"
+      className="sticky top-0 z-40 h-[var(--landing-header-height)] border-b border-[#111a2d]/10 bg-white"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen) {
           setMenuOpen(false);
@@ -29,10 +29,9 @@ export function Header({ onScrollToForm }: HeaderProps) {
           href="#top"
           aria-label="LearnifyOps Doctoral Enquiries Home"
           onClick={() => setMenuOpen(false)}
-          className={`${styles.brand} inline-flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal`}
+          className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
         >
-          <span aria-hidden="true" className={styles.mark} />
-          <span aria-hidden="true" className={styles.wordmark} />
+          <LearnifyOpsLogo className="h-[50px] lg:h-[60px]" priority />
         </a>
 
         <button
